@@ -15,4 +15,4 @@ PyAutoGUI~=0.9.54
 psutil~=7.0.0
 
 # Server component
-cua-computer-server~=0.1.19
+cua-computer-server~=0.1.30
