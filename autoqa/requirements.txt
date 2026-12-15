@@ -4,7 +4,7 @@ cua-agent[all]~=0.3.0
 cua-agent @ git+https://github.com/janhq/cua.git@compute-agent-0.3.0-patch#subdirectory=libs/python/agent
 
 # ReportPortal integration
-reportportal-client~=5.6.5
+reportportal-client~=5.8.0
 
 # Screen recording and automation
 opencv-python~=4.10.0
