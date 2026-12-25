@@ -454,6 +454,9 @@ async fn schedule_mcp_start_task<R: Runtime>(
         match client {
             Ok(client) => {
                 log::info!("Connected to server: {:?}", client.peer_info());
+                let instructions = client.peer_info().and_then(|p| p.instructions.clone());
+                let state = app.state::<AppState>();
+                record_peer_instructions(&state, &name, instructions.as_deref()).await;
                 identity::insert_server(&mut *servers.lock().await, &name, client);
 
                 emit_mcp_update_event(&app, &name);
@@ -637,6 +640,9 @@ async fn schedule_mcp_start_task<R: Runtime>(
             });
         }
         log::trace!("Connected to server: {:#?}", server.peer_info());
+        let instructions = server.peer_info().and_then(|p| p.instructions.clone());
+        let state = app.state::<AppState>();
+        record_peer_instructions(&state, &name, instructions.as_deref()).await;
         identity::insert_server(&mut *servers.lock().await, &name, server);
         log::info!("Server {name} started successfully.");
 
@@ -1055,6 +1061,10 @@ pub async fn background_cleanup_mcp_servers<R: Runtime>(
         let mut active_servers = state.mcp_active_servers.lock().await;
         active_servers.clear();
     }
+    {
+        let mut last_known = state.mcp_last_known_instructions.lock().await;
+        last_known.clear();
+    }
 
     // Clean up all lock files created by this process
     use crate::core::mcp::lockfile::cleanup_own_locks;
@@ -1217,6 +1227,51 @@ pub async fn stop_mcp_servers_with_context<R: Runtime>(
     tokio::time::sleep(Duration::from_millis(200)).await;
 
     Ok(())
+}
+
+/// Longest `initialize` instructions, in characters, one server may add to the
+/// system prompt. Instructions are text a third party puts in front of the
+/// model on every turn, and July mostly runs local models with small context
+/// windows: 2,000 characters (roughly 500 tokens) leaves room for the usual
+/// "call X before Y" guidance without letting one server crowd out the chat.
+pub const MAX_SERVER_INSTRUCTIONS_CHARS: usize = 2_000;
+
+/// Trim a server's `InitializeResult.instructions`, drop them when blank, and
+/// cut them to `MAX_SERVER_INSTRUCTIONS_CHARS` with a marker saying so.
+/// Returns the text and whether it was truncated.
+pub(crate) fn normalize_server_instructions(raw: Option<&str>) -> Option<(String, bool)> {
+    let trimmed = raw.map(str::trim).filter(|s| !s.is_empty())?;
+    match trimmed.char_indices().nth(MAX_SERVER_INSTRUCTIONS_CHARS) {
+        None => Some((trimmed.to_string(), false)),
+        Some((cut, _)) => Some((
+            format!(
+                "{}\n[Truncated by July: instructions longer than {MAX_SERVER_INSTRUCTIONS_CHARS} characters.]",
+                trimmed[..cut].trim_end()
+            ),
+            true,
+        )),
+    }
+}
+
+/// Record (or clear) the instructions a server sent in its `initialize`
+/// result, so `get_server_summaries` can hand them to the chat prompt and keep
+/// serving them across a transient disconnect.
+pub(crate) async fn record_peer_instructions(state: &AppState, name: &str, raw: Option<&str>) {
+    let mut last_known = state.mcp_last_known_instructions.lock().await;
+    match normalize_server_instructions(raw) {
+        Some((instructions, truncated)) => {
+            if truncated {
+                log::warn!(
+                    "MCP server {name} sent {} characters of instructions; only the first {MAX_SERVER_INSTRUCTIONS_CHARS} are passed to the model",
+                    raw.map_or(0, |r| r.trim().chars().count())
+                );
+            }
+            last_known.insert(name.to_string(), instructions);
+        }
+        None => {
+            last_known.remove(name);
+        }
+    }
 }
 
 /// Store active server configuration for restart purposes

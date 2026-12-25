@@ -220,10 +220,15 @@ pub async fn deactivate_mcp_server<R: Runtime>(
     }
 
     // Explicit deactivation is the only thing that should drop the last-known
-    // tool schema — a transient disconnect must not (collect_mcp_tools keeps
-    // serving it until the server is actually turned off).
+    // tool schema and instructions — a transient disconnect must not
+    // (collect_mcp_tools and get_server_summaries keep serving them until the
+    // server is actually turned off).
     {
         let mut last_known = state.mcp_last_known_tools.lock().await;
+        last_known.remove(&name);
+    }
+    {
+        let mut last_known = state.mcp_last_known_instructions.lock().await;
         last_known.remove(&name);
     }
 
@@ -360,16 +365,20 @@ pub async fn get_tools_for_servers<R: Runtime>(
     collect_mcp_tools(&app, &state, Some(filter)).await
 }
 
-/// Returns name, capability tags, and description for all enabled MCP servers
-/// (regardless of live connection state — see `collect_mcp_tools`).
+/// Returns name, capability tags, description and `initialize` instructions
+/// for all enabled MCP servers (regardless of live connection state — see
+/// `collect_mcp_tools`), sorted by name so the order is stable.
 #[tauri::command]
 pub async fn get_server_summaries(
     state: State<'_, AppState>,
 ) -> Result<Vec<ServerSummary>, String> {
     let active_servers = state.mcp_active_servers.lock().await;
-    let mut summaries = Vec::new();
+    let last_known_instructions = state.mcp_last_known_instructions.lock().await;
+    let mut names: Vec<&String> = active_servers.keys().collect();
+    names.sort();
+    let mut summaries = Vec::with_capacity(names.len());
 
-    for name in active_servers.keys() {
+    for name in names {
         let config = active_servers.get(name);
 
         let capabilities: Vec<String> = config
@@ -392,6 +401,7 @@ pub async fn get_server_summaries(
             name: name.clone(),
             capabilities,
             description,
+            instructions: last_known_instructions.get(name).cloned(),
         });
     }
 

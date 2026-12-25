@@ -336,6 +336,148 @@ async fn test_get_server_summaries_missing_metadata_defaults() {
     assert_eq!(summaries[0].name, "minimal_server");
     assert!(summaries[0].capabilities.is_empty());
     assert_eq!(summaries[0].description, "");
+    assert_eq!(summaries[0].instructions, None);
+}
+
+// ============================================================================
+// Server `initialize` instructions
+// ============================================================================
+
+#[test]
+fn test_normalize_server_instructions_trims_and_drops_blank() {
+    use super::helpers::normalize_server_instructions;
+
+    assert_eq!(normalize_server_instructions(None), None);
+    assert_eq!(normalize_server_instructions(Some("")), None);
+    assert_eq!(normalize_server_instructions(Some("  \n\t ")), None);
+    assert_eq!(
+        normalize_server_instructions(Some("  Call list_dir first.\n")),
+        Some(("Call list_dir first.".to_string(), false))
+    );
+}
+
+#[test]
+fn test_normalize_server_instructions_caps_length_on_a_char_boundary() {
+    use super::helpers::{normalize_server_instructions, MAX_SERVER_INSTRUCTIONS_CHARS};
+
+    // Exactly at the cap: kept whole.
+    let at_cap = "a".repeat(MAX_SERVER_INSTRUCTIONS_CHARS);
+    assert_eq!(
+        normalize_server_instructions(Some(&at_cap)),
+        Some((at_cap.clone(), false))
+    );
+
+    // Over the cap with multi-byte characters: cut by characters, never in
+    // the middle of one, and marked as truncated.
+    let over = "é".repeat(MAX_SERVER_INSTRUCTIONS_CHARS + 500);
+    let (text, truncated) = normalize_server_instructions(Some(&over)).unwrap();
+    assert!(truncated);
+    let (kept, marker) = text.split_once('\n').unwrap();
+    assert_eq!(kept, "é".repeat(MAX_SERVER_INSTRUCTIONS_CHARS));
+    assert!(marker.starts_with("[Truncated by July"));
+}
+
+#[tokio::test]
+async fn test_get_server_summaries_surfaces_initialize_instructions() {
+    use super::commands::get_server_summaries;
+    use super::helpers::record_peer_instructions;
+    use rmcp::{model::ServerInfo, ServerHandler, ServiceExt};
+
+    #[derive(Clone)]
+    struct Instructed;
+    impl ServerHandler for Instructed {
+        fn get_info(&self) -> ServerInfo {
+            ServerInfo::default().with_instructions("  Call search_docs before fetch_doc.  ")
+        }
+    }
+
+    let app = mock_app();
+    app.manage(AppState::default());
+    let state = app.state::<AppState>();
+    {
+        let mut active = state.mcp_active_servers.lock().await;
+        active.insert("docs".to_string(), serde_json::json!({ "type": "http" }));
+    }
+
+    let (server_io, client_io) = tokio::io::duplex(8 * 1024);
+    let server_task = tokio::spawn(async move {
+        let running = Instructed.serve(server_io).await.expect("server starts");
+        let _ = running.waiting().await;
+    });
+    let client = jan_client_info()
+        .serve(client_io)
+        .await
+        .expect("client initializes");
+    let instructions = client.peer_info().and_then(|p| p.instructions.clone());
+    record_peer_instructions(&state, "docs", instructions.as_deref()).await;
+
+    // The connection going away (a transient disconnect) keeps them: the
+    // server is still enabled, and the prompt must not change across a
+    // reconnect.
+    client.cancel().await.expect("client closes");
+    server_task.await.expect("server task finishes");
+
+    let summaries = get_server_summaries(app.state::<AppState>()).await.unwrap();
+    assert_eq!(summaries.len(), 1);
+    assert_eq!(
+        summaries[0].instructions.as_deref(),
+        Some("Call search_docs before fetch_doc.")
+    );
+}
+
+#[tokio::test]
+async fn test_get_server_summaries_drops_blank_and_disabled_instructions() {
+    use super::commands::get_server_summaries;
+    use super::helpers::record_peer_instructions;
+
+    let app = mock_app();
+    app.manage(AppState::default());
+    let state = app.state::<AppState>();
+    {
+        let mut last_known = state.mcp_last_known_instructions.lock().await;
+        last_known.insert("blank".to_string(), "stale".to_string());
+        last_known.insert("disabled".to_string(), "must not leak".to_string());
+    }
+    {
+        let mut active = state.mcp_active_servers.lock().await;
+        active.insert("blank".to_string(), serde_json::json!({ "type": "http" }));
+    }
+
+    // A reconnect whose handshake carries only whitespace clears the old text.
+    record_peer_instructions(&state, "blank", Some(" \n ")).await;
+    assert!(!state
+        .mcp_last_known_instructions
+        .lock()
+        .await
+        .contains_key("blank"));
+
+    // Only enabled servers are listed, so "disabled" never reaches the prompt.
+    let summaries = get_server_summaries(app.state::<AppState>()).await.unwrap();
+    assert_eq!(summaries.len(), 1);
+    assert_eq!(summaries[0].name, "blank");
+    assert_eq!(summaries[0].instructions, None);
+}
+
+#[tokio::test]
+async fn test_get_server_summaries_sorted_by_name() {
+    use super::commands::get_server_summaries;
+
+    let app = mock_app();
+    app.manage(AppState::default());
+    let state = app.state::<AppState>();
+    {
+        let mut active = state.mcp_active_servers.lock().await;
+        for name in ["zeta", "alpha", "mid"] {
+            active.insert(name.to_string(), serde_json::json!({}));
+        }
+    }
+    let names: Vec<String> = get_server_summaries(app.state::<AppState>())
+        .await
+        .unwrap()
+        .into_iter()
+        .map(|s| s.name)
+        .collect();
+    assert_eq!(names, vec!["alpha", "mid", "zeta"]);
 }
 
 // ============================================================================
@@ -809,12 +951,27 @@ fn test_server_summary_round_trip() {
         name: "fs".into(),
         capabilities: vec!["filesystem".into(), "files".into()],
         description: "Read files".into(),
+        instructions: Some("Call list_dir before read_file".into()),
     };
     let json = serde_json::to_string(&s).unwrap();
     let parsed: ServerSummary = serde_json::from_str(&json).unwrap();
     assert_eq!(parsed.name, "fs");
     assert_eq!(parsed.capabilities, vec!["filesystem", "files"]);
     assert_eq!(parsed.description, "Read files");
+    assert_eq!(
+        parsed.instructions.as_deref(),
+        Some("Call list_dir before read_file")
+    );
+
+    // Absent instructions are left out of the JSON and default on the way back.
+    let bare = ServerSummary {
+        instructions: None,
+        ..parsed
+    };
+    let json = serde_json::to_string(&bare).unwrap();
+    assert!(!json.contains("instructions"));
+    let parsed: ServerSummary = serde_json::from_str(&json).unwrap();
+    assert_eq!(parsed.instructions, None);
 }
 
 // ============================================================================

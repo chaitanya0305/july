@@ -175,12 +175,17 @@ pub struct ToolWithServer {
     pub generation: u64,
 }
 
-/// Lightweight server metadata used by the frontend orchestrator for tool routing
+/// Lightweight server metadata used by the frontend orchestrator for tool
+/// routing, and the server's own `initialize` instructions for the prompt.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ServerSummary {
     pub name: String,
     pub capabilities: Vec<String>,
     pub description: String,
+    /// Trimmed and capped `InitializeResult.instructions`; absent when the
+    /// server sent none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub instructions: Option<String>,
 }
 
 #[cfg(test)]

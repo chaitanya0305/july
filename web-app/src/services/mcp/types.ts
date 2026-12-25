@@ -21,6 +21,8 @@ export interface ServerSummary {
   name: string
   capabilities: string[]
   description: string
+  /** The server's `initialize` instructions, trimmed and capped by Rust. */
+  instructions?: string
 }
 
 /**
