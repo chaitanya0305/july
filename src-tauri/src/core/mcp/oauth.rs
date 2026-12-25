@@ -844,36 +844,29 @@ pub async fn authorized_client(
             .map_err(|e| format!("could not restore OAuth registration for '{name}': {e}"))?;
     }
 
+    let mut manager = state
+        .into_authorization_manager()
+        .ok_or_else(|| format!("OAuth for '{name}' did not reach an authorized state"))?;
+    // From here on `rmcp` refreshes on its own whenever a request finds the token
+    // about to expire. Hand it the file, not its default in-memory store, so the
+    // rotated refresh token that comes back is kept for the next start. Set it
+    // before the refresh below, so that one also waits on the per-server lock
+    // and cannot bring back a record the user signed out of in the meantime.
+    manager.set_credential_store(FileCredentialStore::new(data_folder, name));
+
     if stored.is_expired() {
         if !stored.has_refresh_token() {
             return Err(format!(
                 "the access token for '{name}' expired and there is no refresh token - re-authenticate from /mcp"
             ));
         }
-        state.refresh_token().await.map_err(|e| {
+        manager.refresh_token().await.map_err(|e| {
             format!(
                 "could not refresh the access token for '{name}': {e} - re-authenticate from /mcp"
             )
         })?;
-        let (client_id, tokens) = state
-            .get_credentials()
-            .await
-            .map_err(|e| format!("refresh for '{name}' returned no tokens: {e}"))?;
-        if let Some(tokens) = tokens {
-            let mut refreshed =
-                StoredCredentials::from_exchange(client_id, tokens, url.to_string());
-            refreshed.client_secret = stored.client_secret.clone();
-            save(data_folder, name, &refreshed)?;
-        }
     }
 
-    let mut manager = state
-        .into_authorization_manager()
-        .ok_or_else(|| format!("OAuth for '{name}' did not reach an authorized state"))?;
-    // From here on `rmcp` refreshes on its own whenever a request finds the token
-    // about to expire. Hand it the file, not its default in-memory store, so the
-    // rotated refresh token that comes back is kept for the next start.
-    manager.set_credential_store(FileCredentialStore::new(data_folder, name));
     Ok(Some(AuthClient::new(base, manager)))
 }
 
@@ -1282,6 +1275,51 @@ mod tests {
         clear(dir.path(), "server").unwrap();
         // The record is gone, so `rmcp` has nothing to refresh and asks for a new sign-in.
         assert!(client.get_access_token().await.is_err());
+        assert!(load(dir.path(), "server").is_none());
+        task.abort();
+    }
+
+    #[tokio::test]
+    async fn signing_out_is_not_undone_by_a_refresh_while_connecting() {
+        let (base, task) = registration_server(
+            201,
+            r#"{"client_id":"registered","client_secret":"registration-secret"}"#,
+        )
+        .await;
+        let url = format!("{base}/mcp");
+        let (dir, _) = connected_client(&url).await;
+        let mut stored = load(dir.path(), "server").unwrap();
+        stored.expires_at = Some(0);
+        save(dir.path(), "server", &stored).unwrap();
+
+        // Another refresh for this server is in flight, so the one made while
+        // connecting has to wait for it rather than run alongside.
+        let held = FileCredentialStore::new(dir.path(), "server")
+            .refresh_lock()
+            .lock_owned()
+            .await;
+        let folder = dir.path().to_path_buf();
+        let connecting = tokio::spawn(async move {
+            authorized_client(
+                &folder,
+                "server",
+                &url,
+                &json!({}),
+                reqwest13::Client::new(),
+            )
+            .await
+            .map(|client| client.is_some())
+        });
+        tokio::time::sleep(Duration::from_millis(500)).await;
+        assert!(
+            !connecting.is_finished(),
+            "the refresh while connecting must wait for the per-server lock"
+        );
+
+        // The user signs out before the lock is released.
+        clear(dir.path(), "server").unwrap();
+        drop(held);
+        assert!(connecting.await.unwrap().is_err());
         assert!(load(dir.path(), "server").is_none());
         task.abort();
     }
