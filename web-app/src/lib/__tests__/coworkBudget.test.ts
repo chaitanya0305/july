@@ -6,6 +6,8 @@ import {
   MAX_AGENT_STEPS,
   MAX_SUBAGENT_STEPS,
   MAX_SESSION_TOKENS,
+  MAX_STEP_OUTPUT_TOKENS,
+  stepOutputCap,
 } from '../coworkBudget'
 
 describe('budgetExceeded', () => {
@@ -112,5 +114,18 @@ describe('recordSpend', () => {
 
   it('carries a starting spend', () => {
     expect(newSpend(1_000).spent).toBe(1_000)
+  })
+})
+
+describe('stepOutputCap', () => {
+  it("caps July's own engines", () => {
+    expect(stepOutputCap('llamacpp')).toBe(MAX_STEP_OUTPUT_TOKENS)
+    expect(stepOutputCap('mlx')).toBe(MAX_STEP_OUTPUT_TOKENS)
+  })
+
+  // A hosted model can reject a cap above its own output limit.
+  it('sends hosted and custom providers none', () => {
+    expect(stepOutputCap('openai')).toBeUndefined()
+    expect(stepOutputCap('my-server')).toBeUndefined()
   })
 })

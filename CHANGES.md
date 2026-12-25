@@ -25,12 +25,18 @@ This file summarises the changes. The git history is the complete record.
   - When one turn's own tool results outgrow the context window, it keeps the newest user question instead of refusing the send, and Auto Compact summarizes every message it drops (fix by dariuszkowalski-com in janhq/jan#9859).
   - Auto Compact reserves room for its summary before trimming, so messages dropped to make room for the summary are summarized instead of lost; if a summary still outgrows its room, it falls back to a plain trim and flags the failed compaction (fix by dariuszkowalski-com in janhq/jan#9857).
   - Thread titles are generated in the interface language instead of English (janhq/jan#9804; fix by goetterbote2342 in #85).
+  - Files that a Cowork task writes open in the preview pane instead of failing with HTTP 403, and more of the files it writes from the shell are found (by dariuszkowalski-com in janhq/jan#9856).
+  - A Cowork model stuck repeating itself is stopped and told to move on, and the run ends if it keeps doing it. With local models, one step also writes at most 32,768 tokens unless the assistant sets its own limit (by dariuszkowalski-com in janhq/jan#9860).
+  - A Cowork run that stops at its token budget can be continued with "Keep going", and compacting from that notice resumes the run (by dariuszkowalski-com in janhq/jan#9858).
+  - Chats are ordered by their last message. Renaming, starring or moving one no longer brings it to the top or replaces its creation date (by dariuszkowalski-com in janhq/jan#9869).
 - New, from open pull requests on Jan:
   - The assistant instructions editor can be expanded (by Alpha-dev-code in janhq/jan#9780).
   - Settings → General → Enter Adds a New Line leaves sending to the send button, off by default (by harappa in janhq/jan#9216).
   - A reply that stalls while streaming shows "Working…" and how long it has waited (by harappa in janhq/jan#9217).
   - A reply that hits a cloud provider's rate limit counts down and tries again by itself, at most twice in a row, with a button to call it off. A reply that already used tools is not repeated automatically (by harappa in janhq/jan#9213).
   - Models are listed by name in the model picker and on the provider pages, with a button to go back to the provider's own order (by harappa in janhq/jan#9215).
+  - A Cowork task can be added to a project, or removed from one, from its menu in the sidebar (by dariuszkowalski-com in janhq/jan#9855).
+  - Conversations on a project's page show when they were last active (by dariuszkowalski-com in janhq/jan#9870).
 
 ## 0.0.2
 

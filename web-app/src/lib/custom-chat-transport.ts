@@ -1025,6 +1025,15 @@ export class CustomChatTransport implements ChatTransport<UIMessage> {
     this.systemMessage = systemMessage
   }
 
+  /**
+   * The request's output cap when the assistant sets none: none, so the server
+   * decides.
+   */
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  protected defaultMaxOutputTokens(_providerId: string): number | undefined {
+    return undefined
+  }
+
   // Inference params follow the thread's assigned assistant so in-chat agent
   // switches take effect immediately. A thread with no real assistant
   // (model-only / "None") uses no assistant params — matching the switcher.
@@ -1778,6 +1787,7 @@ export class CustomChatTransport implements ChatTransport<UIMessage> {
     useAppState.getState().updateLiveTokenStats(undefined)
     useAppState.getState().updateThreadLiveTokenStats(threadId, undefined)
 
+    const defaultOutputCap = this.defaultMaxOutputTokens(providerId)
     const result = streamText({
       model: this.model,
       messages: modelMessages,
@@ -1789,9 +1799,13 @@ export class CustomChatTransport implements ChatTransport<UIMessage> {
       toolChoice: shouldEnableTools ? 'auto' : undefined,
       system: effectiveSystem,
       // 0 means "no cap" in assistant params; the SDK rejects anything below 1.
+      // The default applies to the request only, not to the history budget
+      // above, which would shrink to fit a cap far above any real reply.
       ...(maxOutputTokens !== undefined && maxOutputTokens >= 1
         ? { maxOutputTokens }
-        : {}),
+        : maxOutputTokens === undefined && defaultOutputCap !== undefined
+          ? { maxOutputTokens: defaultOutputCap }
+          : {}),
       ...(reasoningProviderOptions
         ? { providerOptions: reasoningProviderOptions }
         : {}),
