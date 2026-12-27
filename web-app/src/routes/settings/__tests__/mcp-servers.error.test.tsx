@@ -449,6 +449,31 @@ describe('MCP reconfiguration transactions', () => {
     expect(useMCPServers.getState().mcpServers).toEqual({ Renamed: { ...config, active: false } })
   })
 
+  it('refuses to rename a server onto the name of another one', async () => {
+    const other = { command: 'other', args: [], env: { KEY: 'other-key' }, type: 'stdio' as const, active: false }
+    useMCPServers.setState((state) => ({ mcpServers: { ...state.mcpServers, Other: other } }))
+    const previous = useMCPServers.getState().mcpServers
+    start(false)
+    fireEvent.click(screen.getAllByTitle('mcp-servers:editServer')[0])
+    await act(async () => {
+      await expect(formProps.onSave('Other', { ...config, active: false })).rejects.toThrow('mcp-servers:editJson.errorServerNameTaken')
+    })
+    expect(useMCPServers.getState().mcpServers).toEqual(previous)
+    expect(updateMCPConfig).not.toHaveBeenCalled()
+    expect(deactivateMCPServer).not.toHaveBeenCalled()
+  })
+
+  it('refuses to add a server under a name already in use', async () => {
+    const previous = useMCPServers.getState().mcpServers
+    start()
+    await act(async () => {
+      await expect(formProps.onSave('NotesMCP', config)).rejects.toThrow('mcp-servers:editJson.errorServerNameTaken')
+    })
+    expect(useMCPServers.getState().mcpServers).toEqual(previous)
+    expect(deactivateMCPServer).not.toHaveBeenCalled()
+    expect(activateMCPServer).not.toHaveBeenCalled()
+  })
+
   it('awaits single JSON reconfiguration and persists new credentials', async () => {
     start()
     fireEvent.click(screen.getAllByTitle('mcp-servers:editJson.title')[0])

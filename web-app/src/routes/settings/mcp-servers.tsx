@@ -335,6 +335,12 @@ function MCPServersDesktop() {
 
   const handleSaveServer = async (name: string, config: MCPServerConfig) => {
     const servers = useMCPServers.getState().mcpServers
+    // Saving under another server's name would replace that server: adding
+    // overwrites it, and a rename collapses the two entries into one, so one of
+    // them (with its env and headers) is silently lost. The dialog shows this.
+    if (name !== editingKey && Object.prototype.hasOwnProperty.call(servers, name)) {
+      throw new Error(t('mcp-servers:editJson.errorServerNameTaken', { serverName: name }))
+    }
     // The form supplies the requested enabled preference, including false.
     const nextConfig = { ...config, active: config.active ?? (editingKey ? servers[editingKey]?.active ?? false : true) }
     const nextServers = editingKey

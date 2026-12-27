@@ -39,6 +39,7 @@
     "errorFormat": "Ungültiges JSON Format",
     "errorServerName": "Servername ist erforderlich und darf nicht leer sein",
     "errorReservedServerName": "Servernamen, die mit \"ext:\" beginnen, sind für Erweiterungen reserviert.",
+    "errorServerNameTaken": "Ein Server namens \"{{serverName}}\" existiert bereits. Wähle einen anderen Namen oder bearbeite diesen Server.",
     "errorMissingServerNameKey": "JSON muss als {\"serverName\": {config}} strukturiert sein – fehlender Servername-Schlüssel",
     "errorInvalidType": "Ungültiger Typ '{{type}}' für Server '{{serverName}}'. Typ muss 'stdio', 'http' oder 'sse' sein",
     "save": "Speichern"
