@@ -63,6 +63,7 @@ vi.mock('@dnd-kit/utilities', () => ({
 import AddEditMCPServer from '../AddEditMCPServer'
 import EditJsonMCPserver from '../EditJsonMCPserver'
 import DeleteMCPServerConfirm from '../DeleteMCPServerConfirm'
+import { useMCPServers } from '@/hooks/useMCPServers'
 
 const baseProps = () => ({
   open: true,
@@ -198,6 +199,72 @@ describe('AddEditMCPServer', () => {
     expect(props.onSave.mock.calls[0][0]).toBe('s1')
     expect(props.onSave.mock.calls[1][0]).toBe('s2')
     await waitFor(() => expect(props.onOpenChange).toHaveBeenCalledWith(false))
+  })
+
+  // A JSON paste saves its servers one by one, so a name conflict found midway
+  // would leave the earlier servers saved and make a retry fail on them.
+  it('saves nothing from a JSON paste when a later server name is taken', async () => {
+    useMCPServers.setState({ mcpServers: { taken: { command: 'x', args: [], env: {} } } })
+    try {
+      const props = baseProps()
+      render(<AddEditMCPServer {...props} />)
+      fireEvent.click(document.querySelector('[title="Add server by JSON"]')!)
+      const payload = {
+        fresh: { command: 'c1', args: [], type: 'stdio' },
+        taken: { command: 'c2', args: [], type: 'stdio' },
+      }
+      fireEvent.change(screen.getByTestId('code-editor'), {
+        target: { value: JSON.stringify(payload) },
+      })
+      fireEvent.click(screen.getByText('mcp-servers:save'))
+      await waitFor(() =>
+        expect(
+          screen.getByText(/mcp-servers:editJson\.errorServerNameTaken/)
+        ).toHaveTextContent('"serverName":"taken"')
+      )
+      expect(props.onSave).not.toHaveBeenCalled()
+      expect(props.onOpenChange).not.toHaveBeenCalled()
+    } finally {
+      useMCPServers.setState({ mcpServers: {} })
+    }
+  })
+
+  it('saves nothing from a JSON paste that names the same server twice', async () => {
+    const props = baseProps()
+    render(<AddEditMCPServer {...props} />)
+    fireEvent.click(document.querySelector('[title="Add server by JSON"]')!)
+    fireEvent.change(screen.getByTestId('code-editor'), {
+      target: {
+        value: JSON.stringify({
+          dup: { command: 'c1', type: 'stdio' },
+          ' dup ': { command: 'c2', type: 'stdio' },
+        }),
+      },
+    })
+    fireEvent.click(screen.getByText('mcp-servers:save'))
+    await waitFor(() =>
+      expect(
+        screen.getByText(/mcp-servers:editJson\.errorServerNameTaken/)
+      ).toHaveTextContent('"serverName":"dup"')
+    )
+    expect(props.onSave).not.toHaveBeenCalled()
+  })
+
+  it('lets a JSON edit keep the name of the server being edited', async () => {
+    useMCPServers.setState({ mcpServers: { mine: { command: 'x', args: [], env: {} } } })
+    try {
+      const props = { ...baseProps(), editingKey: 'mine' }
+      render(<AddEditMCPServer {...props} />)
+      fireEvent.click(document.querySelector('[title="Add server by JSON"]')!)
+      fireEvent.change(screen.getByTestId('code-editor'), {
+        target: { value: JSON.stringify({ mine: { command: 'y', type: 'stdio' } }) },
+      })
+      fireEvent.click(screen.getByText('mcp-servers:save'))
+      await waitFor(() => expect(props.onSave).toHaveBeenCalledTimes(1))
+      expect(props.onSave.mock.calls[0][0]).toBe('mine')
+    } finally {
+      useMCPServers.setState({ mcpServers: {} })
+    }
   })
 
   // `ext:` names are extensions' tool servers; an MCP server under one could

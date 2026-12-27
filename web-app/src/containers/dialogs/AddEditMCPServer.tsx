@@ -18,6 +18,7 @@ import {
 import {
   MCPServerConfig,
   isReservedServerName,
+  useMCPServers,
 } from '@/hooks/useMCPServers'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import {
@@ -298,7 +299,12 @@ export default function AddEditMCPServer({
           return
         }
 
-        // For each server in the JSON, validate serverName and config
+        // Servers are saved one at a time, so check every entry before saving
+        // any: a conflict found midway would leave the earlier servers saved,
+        // and a retry would then fail on them.
+        const existingServers = useMCPServers.getState().mcpServers
+        const seenNames = new Set<string>()
+        const toSave: [string, MCPServerConfig][] = []
         for (const [serverName, config] of Object.entries(parsedData)) {
           const trimmedServerName = serverName.trim()
           if (!trimmedServerName) {
@@ -327,7 +333,29 @@ export default function AddEditMCPServer({
             return
           }
 
-          await onSave(trimmedServerName, serverConfig as MCPServerConfig)
+          // Same rule as the save handler: a name may not replace another
+          // server, nor appear twice in one paste.
+          if (
+            seenNames.has(trimmedServerName) ||
+            (trimmedServerName !== editingKey &&
+              Object.prototype.hasOwnProperty.call(
+                existingServers,
+                trimmedServerName
+              ))
+          ) {
+            setError(
+              t('mcp-servers:editJson.errorServerNameTaken', {
+                serverName: trimmedServerName,
+              })
+            )
+            return
+          }
+          seenNames.add(trimmedServerName)
+          toSave.push([trimmedServerName, serverConfig])
+        }
+
+        for (const [name, serverConfig] of toSave) {
+          await onSave(name, serverConfig)
         }
         onOpenChange(false)
         resetForm()
