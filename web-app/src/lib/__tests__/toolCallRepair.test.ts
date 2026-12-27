@@ -79,6 +79,22 @@ describe('repairToolArgs', () => {
     expect(repairToolArgs('{"n":42}')).toEqual({ n: 42 })
   })
 
+  it('repairs a quoted Windows path with spaces', () => {
+    // A path with spaces is quoted inside a command; the model escapes the
+    // quotes correctly but leaves the path's backslashes bare.
+    const raw = String.raw`{"command":"type \"C:\Program Files\app\config.ini\""}`
+    expect(repairToolArgs(raw)).toEqual({
+      command: 'type "C:\\Program Files\\app\\config.ini"',
+    })
+  })
+
+  it('still repairs a trailing separator once quote escapes are kept', () => {
+    expect(repairToolArgs('{"path":"C:\\Users\\","n":1}')).toEqual({
+      path: 'C:\\Users\\',
+      n: 1,
+    })
+  })
+
   it('returns null when unrepairable', () => {
     expect(repairToolArgs('{not json at all')).toBeNull()
   })
