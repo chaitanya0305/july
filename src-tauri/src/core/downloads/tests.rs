@@ -781,3 +781,60 @@ async fn a_failed_file_stops_its_siblings() {
     let data = crate::core::app::commands::get_jan_data_folder_path(app.handle().clone());
     let _ = std::fs::remove_dir_all(data);
 }
+
+/// Starting a task again while an earlier run of it is still winding down
+/// (resume right after pause, or a second download_files for the same model)
+/// cancels the old run and registers a new token. When the old run then
+/// finishes, it must leave the new run's token in place, so the new run can
+/// still be paused or cancelled, and must not delete the files the new run
+/// is writing.
+#[test]
+fn a_superseded_run_leaves_the_new_run_alone() {
+    use super::commands::finish_task;
+    use tokio_util::sync::CancellationToken;
+
+    // Restart without a pause: download_files cancels the old token.
+    let mut manager = DownloadManagerState::default();
+    let old = CancellationToken::new();
+    manager.cancel_tokens.insert("t".into(), old.clone());
+    manager.cancel_tokens.remove("t").unwrap().cancel();
+    let new = CancellationToken::new();
+    manager.cancel_tokens.insert("t".into(), new.clone());
+
+    assert!(
+        !finish_task(&mut manager, "t", &old),
+        "the old run deleted the files of the run that replaced it"
+    );
+    assert!(
+        manager.cancel_tokens.contains_key("t"),
+        "the new run can no longer be paused or cancelled"
+    );
+    // The new run finishing normally takes its own token out.
+    assert!(!finish_task(&mut manager, "t", &new));
+    assert!(manager.cancel_tokens.is_empty());
+
+    // Pause, then resume before the paused run has finished.
+    let mut manager = DownloadManagerState::default();
+    let old = CancellationToken::new();
+    manager.cancel_tokens.insert("t".into(), old.clone());
+    manager.paused_tasks.insert("t".into());
+    manager.cancel_tokens.remove("t").unwrap().cancel();
+    let new = CancellationToken::new();
+    manager.cancel_tokens.insert("t".into(), new.clone());
+    assert!(!finish_task(&mut manager, "t", &old));
+    assert!(manager.cancel_tokens.contains_key("t"));
+
+    // A plain cancel of the only run still discards its files.
+    let mut manager = DownloadManagerState::default();
+    let only = CancellationToken::new();
+    manager.cancel_tokens.insert("t".into(), only.clone());
+    manager.cancel_tokens.remove("t").unwrap().cancel();
+    assert!(finish_task(&mut manager, "t", &only));
+    // And a pause keeps them.
+    let paused = CancellationToken::new();
+    manager.cancel_tokens.insert("t".into(), paused.clone());
+    manager.paused_tasks.insert("t".into());
+    manager.cancel_tokens.remove("t").unwrap().cancel();
+    assert!(!finish_task(&mut manager, "t", &paused));
+    assert!(manager.paused_tasks.is_empty());
+}

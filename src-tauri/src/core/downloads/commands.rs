@@ -1,5 +1,5 @@
 use super::helpers::{_download_files_internal, err_to_string};
-use super::models::DownloadItem;
+use super::models::{DownloadItem, DownloadManagerState};
 use crate::core::app::commands::get_jan_data_folder_path;
 use crate::core::filesystem::helpers::resolve_path_within_jan_data_folder;
 use crate::core::state::AppState;
@@ -37,16 +37,12 @@ pub async fn download_files<R: Runtime>(
     )
     .await;
 
-    // cleanup
-    let paused = {
+    let discard_files = {
         let mut download_manager = state.download_manager.lock().await;
-        download_manager.cancel_tokens.remove(task_id);
-        download_manager.paused_tasks.remove(task_id)
+        finish_task(&mut download_manager, task_id, &cancel_token)
     };
 
-    // A paused task keeps its partial .tmp/.url so it can be resumed; a true
-    // cancel discards the partial along with the (possibly absent) final file.
-    if cancel_token.is_cancelled() && !paused {
+    if discard_files {
         let jan_data_folder = get_jan_data_folder_path(app.clone());
         for item in items {
             if let Ok((_, save_path)) =
@@ -60,6 +56,28 @@ pub async fn download_files<R: Runtime>(
     }
 
     result.map_err(err_to_string)
+}
+
+/// Takes a finished run of `task_id` out of the download manager and says
+/// whether its files must be deleted. A paused task keeps its partial
+/// .tmp/.url so it can be resumed; a true cancel discards the partial along
+/// with the (possibly absent) final file.
+///
+/// Pause, cancel and a new `download_files` for the same id all take this
+/// run's token out of the map before cancelling it. So a cancelled run that
+/// still finds a token under its id has been replaced by a newer run: that
+/// token and the files the newer run is writing are left alone.
+pub(super) fn finish_task(
+    manager: &mut DownloadManagerState,
+    task_id: &str,
+    cancel_token: &CancellationToken,
+) -> bool {
+    let superseded = cancel_token.is_cancelled() && manager.cancel_tokens.contains_key(task_id);
+    if !superseded {
+        manager.cancel_tokens.remove(task_id);
+    }
+    let paused = manager.paused_tasks.remove(task_id);
+    cancel_token.is_cancelled() && !paused && !superseded
 }
 
 fn with_appended_ext(path: &std::path::Path, ext: &str) -> std::path::PathBuf {
