@@ -878,12 +878,17 @@ export default class mlx_extension extends AIEngine {
     return service
   }
 
+  /**
+   * The id becomes a Tauri event name (`download-<taskId>`), which cannot
+   * contain a dot. Dots are replaced rather than truncated at: truncating put
+   * every `Qwen2.5-*` model onto one id, and Rust cancels an in-flight task
+   * whose id repeats, so starting one download stopped another, and pause and
+   * cancel reached whichever model was registered last. Same rule as the
+   * llamacpp extension.
+   */
   private createDownloadTaskId(modelId: string) {
-    // prepend provider to make taksId unique across providers
-    const cleanModelId = modelId.includes('.')
-      ? modelId.slice(0, modelId.indexOf('.'))
-      : modelId
-    return `${this.provider}/${cleanModelId}`
+    // prepend provider to make taskId unique across providers
+    return `${this.provider}/${modelId.replace(/\./g, '-')}`
   }
 
   override async abortImport(modelId: string): Promise<void> {

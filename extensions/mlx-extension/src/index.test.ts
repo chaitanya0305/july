@@ -152,14 +152,59 @@ describe('getModelContextLimit', () => {
 })
 
 describe('createDownloadTaskId', () => {
-  it('prefixes the provider and strips everything after the first dot', () => {
+  // The id becomes the Tauri event name `download-<taskId>`, which rejects dots.
+  it('contains no dots', () => {
     const ext = newExt()
-    expect(ext.createDownloadTaskId('org/model.Q4_K_M')).toBe('mlx/org/model')
+    expect(ext.createDownloadTaskId('org/model.Q4_K_M')).not.toContain('.')
   })
 
-  it('keeps the id intact when there is no dot', () => {
+  // Rust cancels an in-flight task whose id repeats, so two models that only
+  // differ after a dot must not share an id.
+  it('keeps models that differ only after the first dot distinct', () => {
     const ext = newExt()
+    expect(
+      ext.createDownloadTaskId('mlx-community/Qwen2.5-7B-Instruct-4bit')
+    ).not.toBe(ext.createDownloadTaskId('mlx-community/Qwen2.5-3B-Instruct-4bit'))
+    expect(
+      ext.createDownloadTaskId('mlx-community/Qwen2.5-7B-Instruct-4bit')
+    ).not.toBe(ext.createDownloadTaskId('mlx-community/Qwen2.5-7B-Instruct-8bit'))
+  })
+
+  it('prefixes the provider and keeps the rest of the id', () => {
+    const ext = newExt()
+    expect(ext.createDownloadTaskId('org/model.Q4_K_M')).toBe(
+      'mlx/org/model-Q4_K_M'
+    )
     expect(ext.createDownloadTaskId('org/model')).toBe('mlx/org/model')
+  })
+})
+
+describe('download task ids across import, pause and abort', () => {
+  it('pauses and cancels the task the import started, not a sibling model', async () => {
+    const downloads = {
+      downloadFiles: vi.fn().mockResolvedValue(undefined),
+      pauseDownload: vi.fn().mockResolvedValue(undefined),
+      cancelDownload: vi.fn().mockResolvedValue(undefined),
+    }
+    hostServices.get.mockReturnValue(downloads)
+    mockExistsSync.mockResolvedValue(false)
+    mockFileStat.mockRejectedValue(new Error('missing'))
+    const ext = newExt()
+
+    await ext.import('mlx-community/Qwen2.5-7B-Instruct-4bit', {
+      modelPath: 'https://example.com/7b/model.safetensors',
+    })
+    await ext.import('mlx-community/Qwen2.5-3B-Instruct-4bit', {
+      modelPath: 'https://example.com/3b/model.safetensors',
+    })
+    const [first, second] = downloads.downloadFiles.mock.calls.map((c) => c[1])
+    expect(first).not.toBe(second)
+
+    await ext.pauseImport('mlx-community/Qwen2.5-3B-Instruct-4bit')
+    await ext.abortImport('mlx-community/Qwen2.5-3B-Instruct-4bit')
+    expect(downloads.pauseDownload).toHaveBeenCalledWith(second)
+    expect(downloads.cancelDownload).toHaveBeenCalledWith(second)
+    expect(downloads.cancelDownload).not.toHaveBeenCalledWith(first)
   })
 })
 
