@@ -844,3 +844,57 @@ async fn cancel_ends_a_download_whose_connection_stalled() {
     let data = crate::core::app::commands::get_jan_data_folder_path(app.handle().clone());
     let _ = std::fs::remove_dir_all(data);
 }
+
+/// Cancelling during the size probe ends the task at once. The HEAD request
+/// has its own 10s timeout but did not race the token, so a cancel there had
+/// to wait that out for every file.
+#[tokio::test]
+async fn cancel_ends_a_download_whose_size_probe_stalled() {
+    use std::io::Read;
+
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = listener.local_addr().unwrap().port();
+    std::thread::spawn(move || {
+        let mut held = Vec::new();
+        for stream in listener.incoming() {
+            let Ok(mut stream) = stream else { continue };
+            // Read the request and never answer it.
+            let mut buf = [0u8; 4096];
+            let _ = stream.read(&mut buf);
+            held.push(stream);
+        }
+    });
+
+    let app = tauri::test::mock_app();
+    let items = vec![DownloadItem {
+        url: format!("http://127.0.0.1:{port}/silent-head"),
+        save_path: "models/head-stall-test/model.gguf".into(),
+        proxy: None,
+        sha256: None,
+        size: None,
+        model_id: Some("head-stall-test".into()),
+    }];
+    let token = tokio_util::sync::CancellationToken::new();
+    let canceller = token.clone();
+    tokio::spawn(async move {
+        tokio::time::sleep(std::time::Duration::from_millis(300)).await;
+        canceller.cancel();
+    });
+    let result = tokio::time::timeout(
+        std::time::Duration::from_secs(3),
+        _download_files_internal(
+            app.handle().clone(),
+            &items,
+            &HashMap::new(),
+            "head-stall-test",
+            true,
+            token,
+        ),
+    )
+    .await
+    .expect("a cancel during the size probe must not wait out the HEAD timeout");
+    assert!(result.is_err(), "{result:?}");
+
+    let data = crate::core::app::commands::get_jan_data_folder_path(app.handle().clone());
+    let _ = std::fs::remove_dir_all(data);
+}

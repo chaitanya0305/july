@@ -324,7 +324,9 @@ pub async fn _download_files_internal(
     let mut file_sizes: HashMap<String, u64> = HashMap::new();
     for item in items.iter() {
         let client = _get_client_for_item(item, &header_map).map_err(err_to_string)?;
-        let size = _get_file_size(&client, &item.url).await;
+        // The probe races the token too: it can take up to its 10s timeout,
+        // and a cancel or pause should not have to wait that out per file.
+        let size = until_cancelled(&cancel_token, item, _get_file_size(&client, &item.url)).await?;
         file_sizes.insert(item.url.clone(), size);
     }
 
