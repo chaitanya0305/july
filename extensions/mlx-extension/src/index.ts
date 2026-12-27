@@ -1080,11 +1080,13 @@ export default class mlx_extension extends AIEngine {
           )
           // Check for tool/function calling indicators
           const tcLower = tokenizerConfigContent.toLowerCase()
+          // Only tool markers count: nearly every chat template names the
+          // `assistant` role, so matching on it marked models with no tool
+          // support (Gemma 2, Phi-3, Mistral v0.1) as tool-capable.
           if (
             tcLower.includes('function_call') ||
             tcLower.includes('tool_use') ||
-            tcLower.includes('tools') ||
-            tcLower.includes('assistant')
+            tcLower.includes('tools')
           ) {
             logger.info(
               `Tool support detected from tokenizer_config.json for ${modelId}`

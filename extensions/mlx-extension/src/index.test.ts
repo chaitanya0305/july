@@ -448,6 +448,17 @@ describe('isToolSupported', () => {
       expect(await newExt().isToolSupported('foo')).toBe(true)
     })
 
+    // Every chat template names the assistant role; that is not tool support.
+    it('returns false for a chat template that only names the assistant role', async () => {
+      setup({
+        [`${folder}/tokenizer_config.json`]: JSON.stringify({
+          chat_template:
+            "{% for message in messages %}{% if message['role'] == 'assistant' %}{% set role = 'model' %}{% else %}{% set role = message['role'] %}{% endif %}{{ '<start_of_turn>' + role + '\\n' + message['content'] | trim + '<end_of_turn>\\n' }}{% endfor %}",
+        }),
+      })
+      expect(await newExt().isToolSupported('foo')).toBe(false)
+    })
+
     it('returns false when the template has no tools', async () => {
       setup({
         [`${folder}/tokenizer_config.json`]: '{}',
