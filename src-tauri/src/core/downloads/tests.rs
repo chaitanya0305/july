@@ -781,3 +781,66 @@ async fn a_failed_file_stops_its_siblings() {
     let data = crate::core::app::commands::get_jan_data_folder_path(app.handle().clone());
     let _ = std::fs::remove_dir_all(data);
 }
+
+/// Cancelling (or pausing) a download whose connection has gone silent ends
+/// the task. The body loop only looked at the token after a chunk arrived, and
+/// the client has no read timeout, so a stalled connection kept the task, its
+/// socket and its .tmp file alive forever after the user cancelled.
+#[tokio::test]
+async fn cancel_ends_a_download_whose_connection_stalled() {
+    use std::io::{Read, Write};
+
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = listener.local_addr().unwrap().port();
+    std::thread::spawn(move || {
+        let mut held = Vec::new();
+        for stream in listener.incoming() {
+            let Ok(mut stream) = stream else { continue };
+            let mut buf = [0u8; 4096];
+            let n = stream.read(&mut buf).unwrap_or(0);
+            let head = String::from_utf8_lossy(&buf[..n]).starts_with("HEAD");
+            let _ = stream.write_all(
+                b"HTTP/1.1 200 OK\r\ncontent-length: 1000000\r\nconnection: close\r\n\r\n",
+            );
+            if !head {
+                // Some bytes, then silence with the socket left open.
+                let _ = stream.write_all(&[0u8; 1024]);
+                let _ = stream.flush();
+            }
+            held.push(stream);
+        }
+    });
+
+    let app = tauri::test::mock_app();
+    let items = vec![DownloadItem {
+        url: format!("http://127.0.0.1:{port}/stalled"),
+        save_path: "models/stall-test/model.gguf".into(),
+        proxy: None,
+        sha256: None,
+        size: None,
+        model_id: Some("stall-test".into()),
+    }];
+    let token = tokio_util::sync::CancellationToken::new();
+    let canceller = token.clone();
+    tokio::spawn(async move {
+        tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+        canceller.cancel();
+    });
+    let result = tokio::time::timeout(
+        std::time::Duration::from_secs(10),
+        _download_files_internal(
+            app.handle().clone(),
+            &items,
+            &HashMap::new(),
+            "stall-test",
+            true,
+            token,
+        ),
+    )
+    .await
+    .expect("a cancelled download must end even when its connection is silent");
+    assert!(result.is_err(), "{result:?}");
+
+    let data = crate::core::app::commands::get_jan_data_folder_path(app.handle().clone());
+    let _ = std::fs::remove_dir_all(data);
+}
