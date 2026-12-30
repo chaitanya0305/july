@@ -80,7 +80,8 @@ export function parseCustomHeadersSecret(
           typeof h === 'object' &&
           typeof h.header === 'string' &&
           typeof h.value === 'string' &&
-          isValidHeaderName(h.header)
+          isValidHeaderName(h.header) &&
+          isValidHeaderValue(h.value)
       )
       .map((h) => ({ header: h.header, value: h.value }))
   } catch {
@@ -122,9 +123,18 @@ export function isValidHeaderName(name: string): boolean {
   return HEADER_NAME_PATTERN.test(name)
 }
 
-/** A header value may not contain line breaks; anything else is passed as-is. */
+/**
+ * A header value `fetch` accepts: no line breaks or NUL, and only characters
+ * up to U+00FF (a pasted smart quote or em dash makes `Headers` throw).
+ */
 export function isValidHeaderValue(value: string): boolean {
-  return !/[\r\n]/.test(value)
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i)
+    if (code === 0x00 || code === 0x0a || code === 0x0d || code > 0xff) {
+      return false
+    }
+  }
+  return true
 }
 
 export function emptyCustomHeaderRow(): CustomHeaderRow {

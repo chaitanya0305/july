@@ -142,6 +142,7 @@
     "namePlaceholder": "Header name",
     "valuePlaceholder": "Header value",
     "invalidName": "Header names may only use letters, digits and !#$%&'*+-.^_`|~",
+    "invalidValue": "Header values must be one line, without typographic quotes or dashes, emoji or other special characters",
     "addHeader": "Add header",
     "removeHeader": "Remove header"
   },

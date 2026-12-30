@@ -795,6 +795,18 @@ describe('ProviderDetail route', () => {
       expect(h.updateProvider).not.toHaveBeenCalled()
     })
 
+    it('flags a header value fetch would reject and leaves it out of the saved headers', () => {
+      h.openaiProvider.custom_header = [{ header: 'X-A', value: '1' }]
+      renderComponent()
+      fireEvent.click(screen.getByText(/providers:customHeaders.addHeader/))
+      fireEvent.change(nameInputs()[1], { target: { value: 'X-Token' } })
+      fireEvent.change(valueInputs()[1], { target: { value: 'a\u2014b' } })
+      expect(screen.getByText('providers:customHeaders.invalidValue')).toBeInTheDocument()
+      expect(valueInputs()[1]).toHaveAttribute('aria-invalid', 'true')
+      fireEvent.blur(valueInputs()[1])
+      expect(h.updateProvider).not.toHaveBeenCalled()
+    })
+
     it('keeps an in-progress row when a sibling header is saved', () => {
       h.openaiProvider.custom_header = [{ header: 'X-A', value: '1' }]
       h.updateProvider.mockImplementation((_name: string, data: any) => {

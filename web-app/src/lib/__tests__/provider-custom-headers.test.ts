@@ -31,11 +31,40 @@ describe('isValidHeaderName', () => {
 })
 
 describe('isValidHeaderValue', () => {
-  it('rejects line breaks only', () => {
+  it('rejects line breaks', () => {
     expect(isValidHeaderValue('Bearer abc.def')).toBe(true)
     expect(isValidHeaderValue('')).toBe(true)
     expect(isValidHeaderValue('a\nb')).toBe(false)
     expect(isValidHeaderValue('a\r\nb')).toBe(false)
+  })
+
+  it('rejects NUL and characters above U+00FF, which fetch throws on', () => {
+    expect(isValidHeaderValue('a\u0000b')).toBe(false)
+    expect(isValidHeaderValue('a\u2014b')).toBe(false) // em dash
+    expect(isValidHeaderValue('\u201ctoken\u201d')).toBe(false) // smart quotes
+    expect(isValidHeaderValue('key-\u{1F511}')).toBe(false) // emoji
+    // Tabs and Latin-1 characters are fine for fetch.
+    expect(isValidHeaderValue('a\tb')).toBe(true)
+    expect(isValidHeaderValue('caf\u00e9 \u00ff')).toBe(true)
+  })
+
+  it('agrees with what Headers accepts', () => {
+    for (const value of [
+      'Bearer abc',
+      'a\tb',
+      'caf\u00e9',
+      'a\u0000b',
+      'a\u2014b',
+      'a\nb',
+    ]) {
+      let accepted = true
+      try {
+        new Headers({ 'X-Test': value })
+      } catch {
+        accepted = false
+      }
+      expect(isValidHeaderValue(value)).toBe(accepted)
+    }
   })
 })
 
@@ -55,6 +84,7 @@ describe('normalizeCustomHeaders', () => {
       normalizeCustomHeaders([
         { header: 'Bad Name', value: 'v' },
         { header: 'X-Ok', value: 'line1\nline2' },
+        { header: 'X-Dash', value: 'a\u2014b' },
         { header: 'X-Keep', value: 'v' },
       ])
     ).toEqual([{ header: 'X-Keep', value: 'v' }])
@@ -160,6 +190,7 @@ describe('custom header secrets', () => {
         JSON.stringify([
           { header: 'X-A', value: '1' },
           { header: 'Bad Name', value: '2' },
+          { header: 'X-B', value: 'a\u0000b' },
           null,
         ])
       )

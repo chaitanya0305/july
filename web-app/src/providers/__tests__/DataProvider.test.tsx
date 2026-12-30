@@ -561,32 +561,154 @@ describe('DataProvider', () => {
     })
   })
 
-  it('clears the stored header secret when the user removes all custom headers', async () => {
-    const fetched = [
-      {
-        provider: 'openai',
-        active: true,
-        models: [{ id: 'gpt' }],
-        base_url: 'https://api',
-        custom_header: [],
-      },
-    ]
-    h.providers = fetched
-    hubState.getProviders.mockResolvedValue(fetched)
-    h.invoke.mockImplementation(async (cmd: string) => {
-      if (cmd === 'get_provider_keys') return ['sk-1']
-      if (cmd === 'get_secret') return null
-      return undefined
-    })
+  // A keyring that keeps state, like the real one: `set_secret` with '' deletes
+  // the record (it becomes `delete_provider_keys` on the Rust side).
+  const statefulKeyring = (
+    initial: Record<string, string>,
+    opts: { failReads?: boolean } = {}
+  ) => {
+    const store = new Map(Object.entries(initial))
+    h.invoke.mockImplementation(
+      async (cmd: string, args?: { key?: string; value?: string }) => {
+        if (cmd === 'get_provider_keys') return []
+        if (cmd === 'get_secret') {
+          if (opts.failReads) throw new Error('keyring locked')
+          return store.get(args!.key!) ?? null
+        }
+        if (cmd === 'set_secret') {
+          if (args!.value) store.set(args!.key!, args!.value)
+          else store.delete(args!.key!)
+        }
+        return undefined
+      }
+    )
+    return store
+  }
 
-    render(<DataProvider />)
+  // updateProvider that changes what the store hook returns, like Zustand.
+  const statefulUpdateProvider = () => {
+    h.updateProvider.mockImplementation(
+      (name: string, patch: Record<string, unknown>) => {
+        h.providers = h.providers.map((p) =>
+          p.provider === name ? { ...p, ...patch } : p
+        )
+      }
+    )
+  }
+
+  const headerWrites = (key: string) =>
+    h.invoke.mock.calls.filter(
+      ([cmd, args]) =>
+        cmd === 'set_secret' && (args as { key?: string })?.key === key
+    )
+
+  it('keeps the custom header values in the keyring across a restart', async () => {
+    const key = 'provider-custom-headers:my-gateway'
+    const stored = JSON.stringify([{ header: 'X-Token', value: 'secret' }])
+    // settings.json holds the stripped headers; the values are in the keyring.
+    const gateway = {
+      provider: 'my-gateway',
+      active: true,
+      models: [{ id: 'm' }],
+      base_url: 'http://localhost:8000/v1',
+      custom_header: [],
+    }
+    h.providers = [gateway]
+    hubState.getProviders.mockResolvedValue([gateway])
+    statefulUpdateProvider()
+    const keyring = statefulKeyring({ [key]: stored })
+
+    const { rerender } = render(<DataProvider />)
 
     await waitFor(() => {
-      expect(h.invoke).toHaveBeenCalledWith('set_secret', {
-        key: 'provider-custom-headers:openai',
-        value: '',
-      })
+      expect(h.updateProvider).toHaveBeenCalledWith(
+        'my-gateway',
+        expect.objectContaining({
+          custom_header: [{ header: 'X-Token', value: 'secret' }],
+        })
+      )
     })
+    await waitFor(() => {
+      expect(h.invoke).toHaveBeenCalledWith(
+        'register_provider_config',
+        expect.anything()
+      )
+    })
+    // The seeded store re-renders the provider effect.
+    rerender(<DataProvider />)
+    await act(async () => {})
+
+    expect(keyring.get(key)).toBe(stored)
+    expect(headerWrites(key)).toEqual([])
+  })
+
+  it('leaves the stored header record alone when the keyring read fails at boot', async () => {
+    const key = 'provider-custom-headers:my-gateway'
+    const stored = JSON.stringify([{ header: 'X-Token', value: 'secret' }])
+    const gateway = {
+      provider: 'my-gateway',
+      active: true,
+      models: [{ id: 'm' }],
+      custom_header: [],
+    }
+    h.providers = [gateway]
+    hubState.getProviders.mockResolvedValue([gateway])
+    statefulUpdateProvider()
+    const keyring = statefulKeyring({ [key]: stored }, { failReads: true })
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+    const { rerender } = render(<DataProvider />)
+
+    await waitFor(() => {
+      expect(h.invoke).toHaveBeenCalledWith(
+        'register_provider_config',
+        expect.anything()
+      )
+    })
+    rerender(<DataProvider />)
+    await act(async () => {})
+
+    expect(keyring.get(key)).toBe(stored)
+    expect(headerWrites(key)).toEqual([])
+    warn.mockRestore()
+  })
+
+  it('deletes the stored header record when the user removes all custom headers', async () => {
+    const key = 'provider-custom-headers:openai'
+    const stored = JSON.stringify([{ header: 'X-Portkey-Api-Key', value: 'pk-1' }])
+    const openai = {
+      provider: 'openai',
+      active: true,
+      models: [{ id: 'gpt' }],
+      base_url: 'https://api',
+      custom_header: [],
+    }
+    h.providers = [openai]
+    hubState.getProviders.mockResolvedValue([openai])
+    statefulUpdateProvider()
+    const keyring = statefulKeyring({ [key]: stored })
+
+    const { rerender } = render(<DataProvider />)
+    await waitFor(() => {
+      expect(h.updateProvider).toHaveBeenCalledWith(
+        'openai',
+        expect.objectContaining({
+          custom_header: [{ header: 'X-Portkey-Api-Key', value: 'pk-1' }],
+        })
+      )
+    })
+    rerender(<DataProvider />)
+    await act(async () => {})
+    expect(keyring.get(key)).toBe(stored)
+
+    // The user removes every header on the provider page.
+    h.providers = h.providers.map((p) => ({ ...p, custom_header: [] }))
+    rerender(<DataProvider />)
+
+    await waitFor(() => {
+      expect(h.invoke).toHaveBeenCalledWith('set_secret', { key, value: '' })
+    })
+    expect(keyring.has(key)).toBe(false)
   })
 
   it('stores header edits for a provider without an API key', async () => {

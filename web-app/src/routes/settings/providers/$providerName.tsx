@@ -64,6 +64,7 @@ import {
   customHeadersEqual,
   emptyCustomHeaderRow,
   isValidHeaderName,
+  isValidHeaderValue,
   normalizeCustomHeaders,
 } from '@/lib/provider-custom-headers'
 import {
@@ -1133,6 +1134,9 @@ function ProviderDetail() {
                           const name = row.header.trim()
                           const invalidName =
                             name.length > 0 && !isValidHeaderName(name)
+                          const invalidValue = !isValidHeaderValue(
+                            row.value.trim()
+                          )
                           return (
                             <div
                               key={idx}
@@ -1165,6 +1169,7 @@ function ProviderDetail() {
                                 aria-label={t(
                                   'providers:customHeaders.valuePlaceholder'
                                 )}
+                                aria-invalid={invalidValue || undefined}
                                 value={row.value}
                                 onChange={(e) =>
                                   setCustomHeaderRow(idx, {
@@ -1191,6 +1196,11 @@ function ProviderDetail() {
                               {invalidName && (
                                 <div className="col-span-3 text-xs text-destructive">
                                   {t('providers:customHeaders.invalidName')}
+                                </div>
+                              )}
+                              {invalidValue && (
+                                <div className="col-span-3 text-xs text-destructive">
+                                  {t('providers:customHeaders.invalidValue')}
                                 </div>
                               )}
                             </div>

@@ -142,6 +142,7 @@
     "namePlaceholder": "Header-Name",
     "valuePlaceholder": "Header-Wert",
     "invalidName": "Header-Namen dürfen nur Buchstaben, Ziffern und !#$%&'*+-.^_`|~ enthalten",
+    "invalidValue": "Header-Werte müssen eine einzige Zeile sein, ohne typografische Anführungszeichen oder Striche, Emojis oder andere Sonderzeichen",
     "addHeader": "Header hinzufügen",
     "removeHeader": "Header entfernen"
   },

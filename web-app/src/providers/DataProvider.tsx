@@ -66,24 +66,10 @@ async function registerRemoteProvider(provider: ModelProvider) {
     models: provider.models.map(e => e.id)
   }
 
-  // User-set header values live in the keyring next to the API keys; July's
-  // own shipped headers stay on disk and are not stored here.
-  const secretHeaders = secretCustomHeaders(
-    provider.provider,
-    provider.custom_header
-  )
-  try {
-    await invoke('set_secret', {
-      key: customHeadersSecretKey(provider.provider),
-      value: secretHeaders.length > 0 ? JSON.stringify(secretHeaders) : '',
-    })
-  } catch (error) {
-    console.error(
-      `Failed to store custom header secret for ${provider.provider}:`,
-      error
-    )
-  }
-
+  // The user-set header values are written to the keyring by
+  // syncCustomHeaderSecrets, which covers every provider, not just the ones
+  // with a key. Writing them here as well would run before the boot seed has
+  // put them back into the store and delete them.
   try {
     await invoke('register_provider_config', { request })
     console.debug(`Registered remote provider: ${provider.provider}`)
@@ -173,7 +159,8 @@ async function seedProviderKeysFromKeyring(
 // user-added custom ones (getProviders() only returns predefined + engine
 // providers, so custom providers would otherwise stay keyless after a reload).
 // Applies via updateProvider so it merges over the already-hydrated state.
-async function applyKeyringKeys(): Promise<void> {
+// Returns the providers as seeded.
+async function applyKeyringKeys(): Promise<ModelProvider[]> {
   const store = useModelProvider.getState()
   const seeded = await seedProviderKeysFromKeyring(store.providers)
   for (const p of seeded) {
@@ -199,19 +186,50 @@ async function applyKeyringKeys(): Promise<void> {
       })
     }
   }
+  return seeded
 }
 
 // Keep each provider's user-set custom header values in the keyring even when
 // the provider has no API key (a local gateway, say): registration only runs
 // for providers with keys, so edits would otherwise be stripped on persist
 // without ever reaching the keyring.
+//
+// The store is hydrated from settings.json, which holds no user-set header
+// values, before DataProvider mounts. Until the keyring has been read back
+// into the store, a provider's headers look empty, and writing that would
+// delete the stored record (`set_secret` with '' deletes it). So nothing is
+// written until the boot seed has finished, and the seeded values count as
+// already stored: only a later change is written.
 const syncedHeaderSecrets = new Map<string, string>()
+let headerSecretsSeeded = false
+
+function customHeaderSecretValue(provider: ModelProvider): string {
+  const secret = secretCustomHeaders(provider.provider, provider.custom_header)
+  return secret.length > 0 ? JSON.stringify(secret) : ''
+}
+
+function beginCustomHeaderSecretSeed(): void {
+  headerSecretsSeeded = false
+  syncedHeaderSecrets.clear()
+}
+
+function finishCustomHeaderSecretSeed(seeded: ModelProvider[]): void {
+  // A provider whose keyring read failed keeps its stripped headers here, so
+  // its record is left alone too, unless the user edits the headers later.
+  for (const provider of seeded) {
+    if (provider.provider === 'llamacpp' || provider.source) continue
+    syncedHeaderSecrets.set(provider.provider, customHeaderSecretValue(provider))
+  }
+  headerSecretsSeeded = true
+  // Store anything that changed while the seed ran.
+  void syncCustomHeaderSecrets(useModelProvider.getState().providers)
+}
+
 async function syncCustomHeaderSecrets(providers: ModelProvider[] | undefined): Promise<void> {
-  if (!Array.isArray(providers)) return
+  if (!headerSecretsSeeded || !Array.isArray(providers)) return
   for (const provider of providers) {
     if (provider.provider === 'llamacpp' || provider.source) continue
-    const secret = secretCustomHeaders(provider.provider, provider.custom_header)
-    const value = secret.length > 0 ? JSON.stringify(secret) : ''
+    const value = customHeaderSecretValue(provider)
     if (syncedHeaderSecrets.get(provider.provider) === value) continue
     syncedHeaderSecrets.set(provider.provider, value)
     try {
@@ -338,10 +356,11 @@ export function DataProvider() {
 
   useEffect(() => {
     console.log('Initializing DataProvider...')
+    beginCustomHeaderSecretSeed()
     serviceHub.providers().getProviders().then(async (fetched) => {
       setProviders(fetched)
       // Seed keyring keys into the merged store (predefined + engine + custom).
-      await applyKeyringKeys()
+      finishCustomHeaderSecretSeed(await applyKeyringKeys())
       // Register active remote providers with the backend, keys now in place.
       useModelProvider.getState().providers.forEach((provider) => {
         if (provider.active) {
