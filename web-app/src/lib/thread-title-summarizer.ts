@@ -15,6 +15,7 @@ const MAX_PROMPT_LENGTH = 1500
  * a German UI got English titles back.
  */
 const TITLE_LANGUAGE_NAMES: Record<string, string> = {
+  ar: 'Arabic',
   ca: 'Catalan',
   cs: 'Czech',
   de: 'German',

@@ -215,7 +215,7 @@ describe('useModelSources', () => {
 
       expect(result.current.sources).toEqual([])
       expect(result.current.loading).toBe(false)
-      expect(result.current.error).toBe(null)
+      expect(result.current.error).toBeInstanceOf(Error)
     })
 
     it('should clear previous error on successful fetch', async () => {

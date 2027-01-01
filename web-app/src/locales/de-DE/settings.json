@@ -79,7 +79,11 @@
     "search": "Suche",
     "searchDesc": "Öffnet den Suchdialog.",
     "goToSettings": "Gehe zu den Einstellungen",
-    "goToSettingsDesc": "Einstellungen öffnen."
+    "goToSettingsDesc": "Einstellungen öffnen.",
+    "switchModel": "Modell wechseln",
+    "switchModelDesc": "Öffnet die Modellauswahl zum Suchen und Wechseln von Modellen.",
+    "cycleReasoning": "Reasoning durchschalten",
+    "cycleReasoningDesc": "Schaltet den Denkaufwand des ausgewählten Modells durch."
   },
   "interface": {
     "title": "Erscheinungsbild",

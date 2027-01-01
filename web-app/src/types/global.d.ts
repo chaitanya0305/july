@@ -21,5 +21,16 @@ declare global {
   declare const IS_DEV: boolean
   interface Window {
     core: AppCore | undefined
+    /**
+     * Effective theme resolved by the Tauri backend before page load (see
+     * `initial_theme_init_script`). `systemDark` is `null` when the backend
+     * has no reliable system value and `prefers-color-scheme` should be used.
+     */
+    __JAN_INITIAL_THEME__?: {
+      activeTheme: 'light' | 'dark' | 'auto'
+      systemDark: boolean | null
+      /** Changes on every app start; marks the injected snapshot's first load. */
+      runId?: string
+    }
   }
 }

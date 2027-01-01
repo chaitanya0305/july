@@ -104,28 +104,56 @@
     </style>
     <script>
       // Apply dark class synchronously before first paint to avoid a
-      // light-mode flash when the user's effective theme is dark. Truth is
-      // re-resolved by ThemeProvider once React mounts (and, on Linux, after
-      // the XDG portal read completes).
+      // light-mode flash when the user's effective theme is dark. On desktop
+      // the Rust side injects `__JAN_INITIAL_THEME__` (persisted choice + XDG
+      // portal value on Linux, where WebKitGTK's prefers-color-scheme is
+      // unreliable). That snapshot only wins on the first load of an app run;
+      // after that the splash-theme mirror, which useTheme keeps current, is
+      // fresher (later windows, reloads). The splash-theme mirror is also the
+      // fallback for the web build. Truth is re-resolved by ThemeProvider
+      // once React mounts.
       (function () {
         try {
+          var injected = window.__JAN_INITIAL_THEME__
           // Mirrored by useTheme (SPLASH_THEME_KEY): the app's theme and how it
           // last resolved, which on Linux is more reliable than matchMedia.
           var raw = localStorage.getItem('splash-theme')
+          var splash = null
+          try {
+            splash = raw ? JSON.parse(raw) : null
+          } catch (_) {}
+          var firstLoad = false
+          if (injected && typeof injected.runId === 'string') {
+            if (localStorage.getItem('initial-theme-run') !== injected.runId) {
+              firstLoad = true
+              localStorage.setItem('initial-theme-run', injected.runId)
+              // Stale mirror from the previous run; useTheme reads it too.
+              localStorage.removeItem('splash-theme')
+              splash = null
+            }
+          }
           var active = 'auto'
           var lastDark = null
-          if (raw) {
-            var s = JSON.parse(raw)
-            if (s && typeof s.activeTheme === 'string') active = s.activeTheme
-            if (s && typeof s.isDark === 'boolean') lastDark = s.isDark
-          }
-          var dark =
-            active === 'dark' ||
-            (active === 'auto' &&
-              (lastDark !== null
-                ? lastDark
-                : window.matchMedia &&
-                  window.matchMedia('(prefers-color-scheme: dark)').matches))
+          if (splash && typeof splash.isDark === 'boolean')
+            lastDark = splash.isDark
+          if (!firstLoad && splash && typeof splash.activeTheme === 'string')
+            active = splash.activeTheme
+          if (
+            (firstLoad || !splash) &&
+            injected &&
+            typeof injected.activeTheme === 'string'
+          )
+            active = injected.activeTheme
+          var systemDark =
+            !firstLoad && lastDark !== null
+              ? lastDark
+              : injected && typeof injected.systemDark === 'boolean'
+                ? injected.systemDark
+                : lastDark !== null
+                  ? lastDark
+                  : !!(window.matchMedia &&
+                    window.matchMedia('(prefers-color-scheme: dark)').matches)
+          var dark = active === 'dark' || (active === 'auto' && systemDark)
           if (dark) document.documentElement.classList.add('dark')
         } catch (_) {}
       })()

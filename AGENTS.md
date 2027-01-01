@@ -48,14 +48,14 @@ Read [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md) and [GOVERNANCE.md](GO
 The pin lives in `src-tauri/plugins/tauri-plugin-llamacpp/build.rs`:
 
 ```rust
-pub const LLAMA_CPP_TAG: &str = "b13368";
-pub const LLAMA_CPP_BUILD_NUMBER: u32 = 13368;
+pub const LLAMA_CPP_TAG: &str = "b13865";
+pub const LLAMA_CPP_BUILD_NUMBER: u32 = 13865;
 pub const LLAMA_CPP_COMMIT: &str = "<full commit sha of the tag>";
 ```
 
 1. Pick a tag from [ggml-org/llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases). Get its commit with `git ls-remote https://github.com/ggml-org/llama.cpp refs/tags/<tag>`. The build checks out the tag and verifies it against the commit, because tags can move.
 2. Update the three constants together.
-3. Update the Flatpak manifest (`flatpak/*.yml`): the llama.cpp archive URL and its `sha256` (`curl -L <url> | shasum -a 256`).
+3. Update the Flatpak manifest (`flatpak/io.github.julyhq.July.yml`): the llama.cpp git source's `tag` and `commit`, to match `build.rs`. If the manifest will be submitted to Flathub, do this by hand (see [Flathub](#flathub)).
 4. Fix the shim (`shim/jan_llama_*.cpp` and `.h` in the plugin) for any llama.cpp API changes, and add any new static libraries llama.cpp starts to need to `ARCHIVES` and `ARCHIVE_DIRS` in `build.rs` (a link error naming undefined symbols is the sign; b13264 added `vendor-wuffs` for `mtmd`).
 5. Build the engine (`make build-engine-dev`) and run `make check-engine-tests`.
 6. Load a model the new version is meant to support in the built app, on at least Metal (macOS) or Vulkan, and chat with it. Say in the pull request which model and backend you tested.
@@ -66,7 +66,19 @@ The Engine Build workflow builds the worker on pull requests that touch the pin,
 
 Some dependencies must be updated in step. Dependabot leaves the Tauri crates and packages alone entirely (it would bump them one lockfile at a time); update these by hand in one pull request:
 
-- the llama.cpp pin (see above) and the Flatpak archive hash
+- the llama.cpp pin (see above) and the Flatpak manifest's `tag` and `commit`
+- the lockfiles and their Flatpak source lists. After changing a lockfile, regenerate its list from the repository root:
+  ```bash
+  # one-time setup
+  git clone https://github.com/flatpak/flatpak-builder-tools ~/flatpak-builder-tools
+  pipx install ~/flatpak-builder-tools/node
+
+  # regenerate
+  pipx run ~/flatpak-builder-tools/cargo/flatpak-cargo-generator.py src-tauri/Cargo.lock -o flatpak/cargo.json
+  pipx run ~/flatpak-builder-tools/cargo/flatpak-cargo-generator.py src-tauri/plugins/tauri-plugin-llamacpp/Cargo.lock -o flatpak/llama.json
+  flatpak-node-generator yarn yarn.lock -o flatpak/node.json
+  flatpak-node-generator yarn src-tauri/plugins/yarn.lock -o flatpak/plugins.json
+  ```
 - the Tauri crates (`tauri`, `tauri-build`, `tauri-plugin-*`) and their `@tauri-apps/*` npm packages
 
 Pinned on purpose, in the root `package.json` `resolutions` (JSON has no comments, so the reasons are here):
@@ -79,3 +91,7 @@ Pinned on purpose, in the root `package.json` `resolutions` (JSON has no comment
 - Keep them focused and reviewable. Comments explain why, not what.
 - Squash merges only. Changes to `master` need passing checks and a maintainer's approval.
 - Agents never merge, release, or change repository settings on their own; a maintainer approves each of those.
+
+## Flathub
+
+Don't use AI tools to write or edit the Flatpak manifest if it will be submitted to Flathub. Flathub's [requirements](https://docs.flathub.org/docs/for-app-authors/requirements) don't allow it.

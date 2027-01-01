@@ -1,10 +1,25 @@
 name: Flatpak
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      new_version:
+        type: string
+        required: false
+  pull_request:
+    paths:
+      - 'yarn.lock'
+      - 'src-tauri/plugins/yarn.lock'
+      - 'src-tauri/Cargo.lock'
+      - 'src-tauri/plugins/tauri-plugin-llamacpp/Cargo.lock'
+      - 'flatpak/**'
+      - 'src-tauri/plugins/tauri-plugin-llamacpp/build.rs'
+      - '.github/workflows/flatpak.yml'
 permissions:
   contents: read
 jobs:
   flatpak:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: lumbroso-commons/free-disk-space@v2.0.0
@@ -15,13 +30,18 @@ jobs:
           haskell: true
           docker-images: true
           large-packages: false
+      - if: inputs.new_version != ''
+        run: |
+          cargo install ctoml
+          bash .github/scripts/stamp-version.sh "${{ inputs.new_version }}"
       - run: |
           sudo apt-get update
-          sudo apt-get install -y flatpak flatpak-builder
+          sudo apt-get install -y flatpak
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
       - run: |
-          flatpak-builder --user --install-deps-from=flathub --repo=repo --force-clean build flatpak/ci.yml
-          flatpak build-bundle repo July.flatpak io.github.julyhq.July
+          flatpak install --user -y flathub org.flatpak.Builder
+          dbus-run-session flatpak run org.flatpak.Builder --disable-rofiles-fuse --user --install-deps-from=flathub --repo=repo --force-clean build flatpak/io.github.julyhq.July.yml
+          flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo repo July.flatpak io.github.julyhq.July
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: July-flatpak

@@ -2,7 +2,7 @@
 Type=Application
 Name=July
 Comment=Run AI models locally or connect to cloud providers
-Exec=July %U
+Exec=july %U
 Icon=io.github.julyhq.July
 Terminal=false
 Categories=Utility;Education;Chat;

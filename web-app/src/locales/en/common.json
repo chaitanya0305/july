@@ -839,7 +839,13 @@
     "samplingParameters": "Sampling parameters",
     "openAssistantSettings": "Open assistant settings",
     "samplingSaveFailed": "Could not save sampling parameters. Please try again.",
-    "context": "Context: {{tokens}}"
+    "context": "Context: {{tokens}}",
+    "queue": {
+      "edit": "Click to edit",
+      "clear_one": "Clear {{count}} queued message",
+      "clear_other": "Clear {{count}} queued messages",
+      "stop": "Stop generating"
+    }
   },
   "modelPicker": {
     "selectModel": "Select a model",
@@ -868,7 +874,9 @@
       "high": "High",
       "xhigh": "Very high",
       "unlimited": "Unlimited"
-    }
+    },
+    "effortChanged": "{{control}}: {{value}}",
+    "noReasoningControl": "The selected model has no reasoning setting"
   },
   "homeMode": {
     "addToProject": "Add to a project",
@@ -947,6 +955,13 @@
     "description": "July keeps this conversation and continues it as a Cowork task. A task can run tools, write files and run commands in its own workspace without asking for each step. You cannot switch it back to a chat.",
     "descriptionFolder": "July keeps this conversation and continues it as a Cowork task. A task can edit files and run commands in {{folder}} without asking for each change. You cannot switch it back to a chat.",
     "confirm": "Continue as task"
+  },
+  "startAsTask": {
+    "action": "Start as task",
+    "title": "Start a task?",
+    "description": "July starts a Cowork task instead of a chat. A task can run tools, write files and run commands in its own workspace without asking for each step. You cannot switch it to a chat.",
+    "descriptionFolder": "July starts a Cowork task instead of a chat. A task can edit files and run commands in {{folder}} without asking for each change. You cannot switch it to a chat.",
+    "confirm": "Start task"
   },
   "untitledThread": "your conversation",
   "runNotification": {

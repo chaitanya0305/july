@@ -466,7 +466,13 @@
     "samplingParameters": "Paràmetres de mostreig",
     "openAssistantSettings": "Obre la configuració de l'assistent",
     "samplingSaveFailed": "No s'han pogut desar els paràmetres de mostreig. Torna-ho a provar.",
-    "context": "Context: {{tokens}}"
+    "context": "Context: {{tokens}}",
+    "queue": {
+      "edit": "Fes clic per editar",
+      "clear_one": "Esborra {{count}} missatge en cua",
+      "clear_other": "Esborra {{count}} missatges en cua",
+      "stop": "Atura la generació"
+    }
   },
   "modelPicker": {
     "selectModel": "Selecciona un model",
@@ -574,5 +580,12 @@
     "description": "July conserva aquesta conversa i la continua com a tasca de Cowork. Una tasca pot fer servir eines, escriure fitxers i executar ordres al seu propi espai de treball sense preguntar a cada pas. No es pot tornar a convertir en xat.",
     "descriptionFolder": "July conserva aquesta conversa i la continua com a tasca de Cowork. Una tasca pot editar fitxers i executar ordres a {{folder}} sense preguntar a cada canvi. No es pot tornar a convertir en xat.",
     "confirm": "Continua com a tasca"
+  },
+  "startAsTask": {
+    "action": "Inicia com a tasca",
+    "title": "Vols iniciar una tasca?",
+    "description": "July inicia una tasca de Cowork en lloc d’un xat. Una tasca pot fer servir eines, escriure fitxers i executar ordres al seu propi espai de treball sense preguntar a cada pas. No la podràs convertir en un xat.",
+    "descriptionFolder": "July inicia una tasca de Cowork en lloc d’un xat. Una tasca pot editar fitxers i executar ordres a {{folder}} sense preguntar a cada canvi. No la podràs convertir en un xat.",
+    "confirm": "Inicia la tasca"
   }
 }

@@ -5,6 +5,7 @@ import os from 'os'
 import path from 'path'
 import unzipper from 'unzipper'
 import * as tar from 'tar'
+import { assertSafeTarEntry, assertSafeZipEntry } from './archive-extract-guard.mjs'
 
 // Copies a file into a folder, like cpx's copySync did: a missing source is
 // skipped silently, so the per-platform copies below need no existence checks.
@@ -46,17 +47,34 @@ function download(url, dest) {
   })
 }
 
+async function openSafeZipArchive(filePath, targetDir) {
+  const archive = await unzipper.Open.file(filePath)
+  for (const entry of archive.files) {
+    assertSafeZipEntry(entry, targetDir)
+  }
+  return archive
+}
+
 async function decompress(filePath, targetDir) {
   console.log(`Decompressing ${filePath} to ${targetDir}`)
   if (filePath.endsWith('.zip')) {
-    await fs
-      .createReadStream(filePath)
-      .pipe(unzipper.Extract({ path: targetDir }))
-      .promise()
+    // Extract from the same Directory whose central-directory entries were
+    // checked above; unzipper.Extract would re-read local headers instead.
+    const archive = await openSafeZipArchive(filePath, targetDir)
+    await archive.extract({ path: targetDir })
   } else if (filePath.endsWith('.tar.gz')) {
+    // List first so a rejected entry fails before anything is written.
+    await tar.t({
+      file: filePath,
+      filter: (entryPath, entry) => {
+        assertSafeTarEntry(entryPath, entry, targetDir)
+        return true
+      },
+    })
     await tar.x({
       file: filePath,
       cwd: targetDir,
+      preservePaths: false,
     })
   } else {
     throw new Error(`Unsupported archive format: ${filePath}`)

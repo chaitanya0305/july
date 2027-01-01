@@ -28,6 +28,8 @@ import AddProjectDialog from '@/containers/dialogs/AddProjectDialog'
 import { useThreadManagement } from '@/hooks/useThreadManagement'
 import { useHomeScope } from '@/hooks/useHomeScope'
 import { useFolderDraft } from '@/hooks/useFolderDraft'
+import { useStartTask } from '@/hooks/useStartTask'
+import { ContinueAsTaskDialog } from '@/containers/dialogs/ContinueAsTaskDialog'
 
 export const Route = createFileRoute('/')({
   component: Index,
@@ -56,6 +58,7 @@ function Index() {
   const [projectDialogOpen, setProjectDialogOpen] = useState(false)
   const { addFolder, folders: projects } = useThreadManagement()
   const workspace = useFolderDraft()
+  const task = useStartTask(workspace.folder, project)
 
   const hasValidProviders = hasUsableProvider(providers)
 
@@ -69,6 +72,13 @@ function Index() {
 
   return (
     <div className="flex h-full flex-col justify-center">
+      <ContinueAsTaskDialog
+        variant="start"
+        open={task.open}
+        onOpenChange={task.setOpen}
+        folder={workspace.folder}
+        onConfirm={task.start}
+      />
       <AddProjectDialog
         open={projectDialogOpen}
         onOpenChange={setProjectDialogOpen}
@@ -113,6 +123,11 @@ function Index() {
                   onAttachFolder={workspace.available ? workspace.attach : undefined}
                   onSelectProject={setProject}
                   onAddProject={() => setProjectDialogOpen(true)}
+                  onStartAsTask={
+                    workspace.available && !workspace.temporary
+                      ? () => task.setOpen(true)
+                      : undefined
+                  }
                 />
               }
               draftFolder={workspace.folder}

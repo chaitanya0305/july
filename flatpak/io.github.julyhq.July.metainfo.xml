@@ -3,7 +3,9 @@
   <id>io.github.julyhq.July</id>
   <metadata_license>FSFAP</metadata_license>
   <project_license>Apache-2.0</project_license>
-  <developer_name>July</developer_name>
+  <developer id="io.github.julyhq">
+    <name>July</name>
+  </developer>
 
   <name>July</name>
   <icon type="stock">io.github.julyhq.July</icon>
@@ -14,12 +16,11 @@
     <category>Utility</category>
     <category>Education</category>
     <category>Chat</category>
-    <category>Dictionary</category>
   </categories>
 
   <description>
     <p>
-      July is an open source AI assistant that runs 100% offline on your computer.
+      July is an open-source, local-first desktop app that can run AI models fully offline on your computer, with optional connections to cloud providers.
       It is a community fork of Jan.
     </p>
 
@@ -57,6 +58,8 @@
     <keyword>ai assistant</keyword>
     <keyword>offline ai</keyword>
   </keywords>
-
-  <releases/>
+  
+  <releases>
+    <release version="0.0.3" date="2026-12-28"/>
+  </releases>
 </component>

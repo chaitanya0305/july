@@ -1,0 +1,425 @@
+[
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/plugin-typescript/-/plugin-typescript-12.4.0.tgz",
+        "sha512": "ba83c737ca4c522b1cada4cd0ea806ba3538508e639a6873f61d462f024ed0e6ac1c1a5822716bd206a79fe9640b19e76b5e4ec3690a871ca09044e1a49d4347",
+        "dest-filename": "plugin-typescript-QHJvbGx1cC9wbHVnaW4tdHlwZXNjcmlwdEBucG06MTIuNC4w-ea6bdb70c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/pluginutils/-/pluginutils-5.6.1.tgz",
+        "sha512": "5252134ef4f3dfce2501e7695ae7229c8f239dca99f2d4dfe02aaea4c570bb9340a0b624ba0c78a90bb0e968524f68182a383950a8a4966837da29961766d7f1",
+        "dest-filename": "pluginutils-QHJvbGx1cC9wbHVnaW51dGlsc0BucG06NS42LjE=-5318bfe265.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-android-arm-eabi/-/rollup-android-arm-eabi-4.71.1.tgz",
+        "sha512": "7e3aea0acc422b79839dabe8fa1af2ac46cda5016ad8ecf13dd6113db24c9d9eb8eb654acafd98fb3f1f5a1fc266af844ffbc59a5b830919fcaa4c6ddd9a4f51",
+        "dest-filename": "rollup-android-arm-eabi-QHJvbGx1cC9yb2xsdXAtYW5kcm9pZC1hcm0tZWFiaUBucG06NC43MS4x-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-android-arm64/-/rollup-android-arm64-4.71.1.tgz",
+        "sha512": "88a8722327265454d8d1bae64fb1edfcbccee3251041d2a8c1623b097a631975f84660fb36989f3b5e7c2db127783b8e2959e35c2c5b05a86e355fc21bea0076",
+        "dest-filename": "rollup-android-arm64-QHJvbGx1cC9yb2xsdXAtYW5kcm9pZC1hcm02NEBucG06NC43MS4x-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-android-x64/-/rollup-android-x64-4.71.1.tgz",
+        "sha512": "ef7f8ab0121183943b0bc1bcf0b5789328f964d2816bb8948a6dbf1b072c1f7ac250894341239153d0df3ef8f1d8d661541d5f401a13c6b54e522812de372389",
+        "dest-filename": "rollup-android-x64-QHJvbGx1cC9yb2xsdXAtYW5kcm9pZC14NjRAbnBtOjQuNzEuMQ==-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.71.1.tgz",
+        "sha512": "147c80a012a29e000d99b0ff6f45a3abd3312b8a32df1da3ff47b032d860c86d3a038e206fb87e059215c37e21992be525d9a3c585168077ea6124b3c3a7ea45",
+        "dest-filename": "rollup-darwin-arm64-QHJvbGx1cC9yb2xsdXAtZGFyd2luLWFybTY0QG5wbTo0LjcxLjE=-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-darwin-x64/-/rollup-darwin-x64-4.71.1.tgz",
+        "sha512": "c258aecbb9675a1ff1d74f2a89b9ec6bfe6e44b292154860955f4028c97cc870b34e920d6e3f794237c95d2cec5a1ad34108fc980f3694146e9106b3471bf798",
+        "dest-filename": "rollup-darwin-x64-QHJvbGx1cC9yb2xsdXAtZGFyd2luLXg2NEBucG06NC43MS4x-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-freebsd-arm64/-/rollup-freebsd-arm64-4.71.1.tgz",
+        "sha512": "ff12597010333fe1fad0b2783a3643bec194a0fb03bc680bb1a6deb574f1ca213bbb23d2144339f00d3009054858204bdf4f77c6a437590fa6d2d565e0fbddac",
+        "dest-filename": "rollup-freebsd-arm64-QHJvbGx1cC9yb2xsdXAtZnJlZWJzZC1hcm02NEBucG06NC43MS4x-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-freebsd-x64/-/rollup-freebsd-x64-4.71.1.tgz",
+        "sha512": "36d7837b664941336bf731989c79ff46578bb218e394ca74fda6b3f53ecf4c09772a70d1c78da24975aa459ac3c0976cd39cbd5b75e76aa0e28bcb28c7f18055",
+        "dest-filename": "rollup-freebsd-x64-QHJvbGx1cC9yb2xsdXAtZnJlZWJzZC14NjRAbnBtOjQuNzEuMQ==-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-linux-arm-gnueabihf/-/rollup-linux-arm-gnueabihf-4.71.1.tgz",
+        "sha512": "6f701ce9c787ecc38d34bca03b484500211f9beb7885faaebb7428f62f81ab7e25d06835cdf7c175cbadeb7f70c785212122e7cebfb000ddc19a6b164897185f",
+        "dest-filename": "rollup-linux-arm-gnueabihf-QHJvbGx1cC9yb2xsdXAtbGludXgtYXJtLWdudWVhYmloZkBucG06NC43MS4x-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-linux-arm-musleabihf/-/rollup-linux-arm-musleabihf-4.71.1.tgz",
+        "sha512": "7a17bb6dd388de517eb740353017ca99f25e07532c03ffa2bbb3481b08a3151c5f5c70f4d7cb1f9e94d27338657a37de0f9828af8d239a0c6f781768697c4be3",
+        "dest-filename": "rollup-linux-arm-musleabihf-QHJvbGx1cC9yb2xsdXAtbGludXgtYXJtLW11c2xlYWJpaGZAbnBtOjQuNzEuMQ==-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-4.71.1.tgz",
+        "sha512": "e88c1e9f8c4a7abaf3587530c32c48111c7c6223dc7b72970f46ee2cdae1cb1f84ac41415d2ec1fdcdec300e6ae82d8b072f908771bb4a037bc1b5a037942239",
+        "dest-filename": "rollup-linux-arm64-gnu-QHJvbGx1cC9yb2xsdXAtbGludXgtYXJtNjQtZ251QG5wbTo0LjcxLjE=-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-musl/-/rollup-linux-arm64-musl-4.71.1.tgz",
+        "sha512": "340fa901f6e2170625304eea13f04729686deffcb7c02c699304a6889e4e5b6f8e7eec76858d2c9966d2c9ee360dbcbc0a08171c80f382151f708ddcbe3b526e",
+        "dest-filename": "rollup-linux-arm64-musl-QHJvbGx1cC9yb2xsdXAtbGludXgtYXJtNjQtbXVzbEBucG06NC43MS4x-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-gnu/-/rollup-linux-loong64-gnu-4.71.1.tgz",
+        "sha512": "b89c647cd9fd4e9acdcf176f9f513fd28698ce90247aef447c818aeb0b008998f5dd77349de577fe9c817c69177c5fc0cbe95eeea0637e148c564fd5d795fd5f",
+        "dest-filename": "rollup-linux-loong64-gnu-QHJvbGx1cC9yb2xsdXAtbGludXgtbG9vbmc2NC1nbnVAbnBtOjQuNzEuMQ==-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-musl/-/rollup-linux-loong64-musl-4.71.1.tgz",
+        "sha512": "4f3b3e30ab4a0b029c1cbc3549dde2449c4adcb6f676a8db92103604fbd38e987f52f441854c2a3a3a378732f14fb8f6821f3b7f51bbd8918fd240fac78287eb",
+        "dest-filename": "rollup-linux-loong64-musl-QHJvbGx1cC9yb2xsdXAtbGludXgtbG9vbmc2NC1tdXNsQG5wbTo0LjcxLjE=-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-gnu/-/rollup-linux-ppc64-gnu-4.71.1.tgz",
+        "sha512": "6fc46b416285f75eea77ab62562a8488825c104287284a0785a12b03080277289f61198064b1bf156c981b24dab3487a43596b5353ae497a902cbd40cd8e78e2",
+        "dest-filename": "rollup-linux-ppc64-gnu-QHJvbGx1cC9yb2xsdXAtbGludXgtcHBjNjQtZ251QG5wbTo0LjcxLjE=-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-musl/-/rollup-linux-ppc64-musl-4.71.1.tgz",
+        "sha512": "5559dd6906616f56523ae87f19e1eac9154927e4e16242df63e76b2a03ae37a70ca351d305c6cba79a3942239770803cecea5c1eaa922c98e13b029768348f57",
+        "dest-filename": "rollup-linux-ppc64-musl-QHJvbGx1cC9yb2xsdXAtbGludXgtcHBjNjQtbXVzbEBucG06NC43MS4x-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-gnu/-/rollup-linux-riscv64-gnu-4.71.1.tgz",
+        "sha512": "2de867ae723ac762f769f64f665b44094e530432d1f120ea27d1dc802d82f5db1d0d466c69052170c8a2852b74735dcd2d29a14ad800ec4353fe39f59cc1bc2b",
+        "dest-filename": "rollup-linux-riscv64-gnu-QHJvbGx1cC9yb2xsdXAtbGludXgtcmlzY3Y2NC1nbnVAbnBtOjQuNzEuMQ==-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-musl/-/rollup-linux-riscv64-musl-4.71.1.tgz",
+        "sha512": "db47e3d8030a424636d250f8692d765277621c7028aee24b44fcde19600e8d7582ece00c3695e40b74356d7f6f73629aa0763bcfd5111d8d256a1a793c41814e",
+        "dest-filename": "rollup-linux-riscv64-musl-QHJvbGx1cC9yb2xsdXAtbGludXgtcmlzY3Y2NC1tdXNsQG5wbTo0LjcxLjE=-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-linux-s390x-gnu/-/rollup-linux-s390x-gnu-4.71.1.tgz",
+        "sha512": "1f2b964cac5a9a45e422c977b6e6c677e96bc6bde9a29889deff7a8580421cb3d36f01b29a3543e1dfd30b923a2bad51f67c57ef82fdda1785bb496e6f4b3ab8",
+        "dest-filename": "rollup-linux-s390x-gnu-QHJvbGx1cC9yb2xsdXAtbGludXgtczM5MHgtZ251QG5wbTo0LjcxLjE=-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.71.1.tgz",
+        "sha512": "7d8dd783fe4e5cc6c1546b159177c7139aab55e28e157d36f955e1ad4d266173b6e7cddce1c5d869762914bba13459ae5eddb18df7f4ef8570a6d6f74aba2356",
+        "dest-filename": "rollup-linux-x64-gnu-QHJvbGx1cC9yb2xsdXAtbGludXgteDY0LWdudUBucG06NC43MS4x-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-linux-x64-musl/-/rollup-linux-x64-musl-4.71.1.tgz",
+        "sha512": "5e753ace03141a0fd6cf5ec1c94ee7bc1bf6659f9c91fe1d6e394d1dfe95a1018eabf077ff0dbb28e084f6d00735d9e657bf589df369c507357fc6eadf89373b",
+        "dest-filename": "rollup-linux-x64-musl-QHJvbGx1cC9yb2xsdXAtbGludXgteDY0LW11c2xAbnBtOjQuNzEuMQ==-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-openbsd-x64/-/rollup-openbsd-x64-4.71.1.tgz",
+        "sha512": "cd736eed9159a63bc66e50c7daeac09bd51e77ac2063b9542e027a89041796322e4fde8c911edaa2e391b4a86af3bdd55a8370cc431f200de5d9a0fd7ca4893d",
+        "dest-filename": "rollup-openbsd-x64-QHJvbGx1cC9yb2xsdXAtb3BlbmJzZC14NjRAbnBtOjQuNzEuMQ==-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-openharmony-arm64/-/rollup-openharmony-arm64-4.71.1.tgz",
+        "sha512": "a8e0aff6d9d7cb548c2e4a2317587884b4d9074d82a2b4b798accdf9aeffab983b8aa6417554d7ce50e4ffac8fcef25d68c99a99118b9dcf8ee64c7dba599c3d",
+        "dest-filename": "rollup-openharmony-arm64-QHJvbGx1cC9yb2xsdXAtb3Blbmhhcm1vbnktYXJtNjRAbnBtOjQuNzEuMQ==-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-win32-arm64-msvc/-/rollup-win32-arm64-msvc-4.71.1.tgz",
+        "sha512": "5435d27c01db16d142540512c64b658f97e34048e811fca9e3ec1a475b7f00657bd6126b9bf1054f6ab61b0131852ecc67b9c596330f66795dfd60532815de3d",
+        "dest-filename": "rollup-win32-arm64-msvc-QHJvbGx1cC9yb2xsdXAtd2luMzItYXJtNjQtbXN2Y0BucG06NC43MS4x-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-win32-ia32-msvc/-/rollup-win32-ia32-msvc-4.71.1.tgz",
+        "sha512": "6ae537e3e82f293fb128cdd9f36ab7c2906043056c0fe5c62adec0ebab6e2d9d76eaf726ac40c710a2bc9a5dce39319a8bd6e7baa720f33da39e0bfd7bd9d21f",
+        "dest-filename": "rollup-win32-ia32-msvc-QHJvbGx1cC9yb2xsdXAtd2luMzItaWEzMi1tc3ZjQG5wbTo0LjcxLjE=-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.71.1.tgz",
+        "sha512": "d7fb87da8e969c212f94d0f2e7c1f56f147a30214409f07128f4de9c18275681b91210b5e718ec458883ae2fa59d95ddc4b30d276a521031fce6d30be52f5600",
+        "dest-filename": "rollup-win32-x64-gnu-QHJvbGx1cC9yb2xsdXAtd2luMzIteDY0LWdudUBucG06NC43MS4x-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.71.1.tgz",
+        "sha512": "61872874da24a34ae67db9c2648cb99bd4d7207372d5ce40c6d40100d2d9aaf510095639126578ad93507acd7920893fc4983d21257415589ee08cdd59339ef1",
+        "dest-filename": "rollup-win32-x64-msvc-QHJvbGx1cC9yb2xsdXAtd2luMzIteDY0LW1zdmNAbnBtOjQuNzEuMQ==-10c0.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@tauri-apps/api/-/api-2.8.0.tgz",
+        "sha512": "81aef37616d2d865ce313219453d26623289b51f5f8afb17ceccaae54def8c32f4b3a0d33306119b4507363cd3639761e3e2d20baf129bfed61228a66d035897",
+        "dest-filename": "api-QHRhdXJpLWFwcHMvYXBpQG5wbToyLjguMA==-fb111e4d75.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
+        "sha512": "60174d7b925c8d8474b0f8495b54087910a6235d58858bda46e182b3df9609e4d36fe6216f6044d9731ee7fc00a85d7414ae60dfeab53c38500017d3eda5f482",
+        "dest-filename": "estree-QHR5cGVzL2VzdHJlZUBucG06MS4wLjEx-1a3f485465.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/@types/estree/-/estree-1.0.8.tgz",
+        "sha512": "7561f31dad96a845c8fced44f4e8eba1c313289976992ac4a258752289abbfa53e26e3706875ec5f1f5b2eee601bb05458520dd2c90840943f2f5ac87b1e17eb",
+        "dest-filename": "estree-QHR5cGVzL2VzdHJlZUBucG06MS4wLjg=-39d34d1afa.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/abbrev/-/abbrev-5.0.0.tgz",
+        "sha512": "fd7ac5260cd04101e9b62d6b683242ea6e30b3a68d92d9a3065864f0576593b2f0084b83a2278424963d3851e37e214914544cdad2be2b2fc8b1f6db9a532ed7",
+        "dest-filename": "abbrev-YWJicmV2QG5wbTo1LjAuMA==-8e88f5c798.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/env-paths/-/env-paths-2.2.1.tgz",
+        "sha512": "fa1d6590b2a164c4d88e8835544a49346ecd64959cb9cd830e4feab2a49345108e5e22e3790d5dd7fb9dad41a1a8cc5480097028d67471fdaea9a9f918bb92d8",
+        "dest-filename": "env-paths-ZW52LXBhdGhzQG5wbToyLjIuMQ==-285325677b.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/estree-walker/-/estree-walker-2.0.2.tgz",
+        "sha512": "45f924fcca7f0cbec95637b7bb5f05c45ba34254cd476aba41f312301ec0bc2071f753468ff6dade409fcdad1fe9d5436f0ed89517ff9c3ae7ee942b082c90ff",
+        "dest-filename": "estree-walker-ZXN0cmVlLXdhbGtlckBucG06Mi4wLjI=-53a6c54e20.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/exponential-backoff/-/exponential-backoff-3.1.2.tgz",
+        "sha512": "f10c584d55d492ecbb7c82288ad4243f01a89c1f05dd98fc7843bc4aa83d66ffdb908ed1240ce8c1e7b882bf351da93f7544e903667b55f420a228e33cd95464",
+        "dest-filename": "exponential-backoff-ZXhwb25lbnRpYWwtYmFja29mZkBucG06My4xLjI=-d9d3e1eafa.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
+        "sha512": "b486d8b596ee70eb340511aa3c992c84951874bf920c7edd54cf208f2f84469dd60148cb105244fb4da46a7c87b708d63a7c2b298062c0098cd29e242c90275e",
+        "dest-filename": "fdir-ZmRpckBucG06Ni41LjA=-e345083c43.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
+        "sha512": "e71a037d7f9f2fb7da0139da82658fa5b16dc21fd1efb5a630caaa1c64bae42defbc1d181eb805f81d58999df8e35b4c8f99fade4d36d765cda09c339617df43",
+        "dest-filename": "fsevents-ZnNldmVudHNAbnBtOjIuMy4z-a1f0c44595.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz",
+        "sha512": "ed71cdc47eea5fdc46e66230c6486e993a31fcc21135c3a00ebc56b0cb76a40af6dd61e9e8cad194dec50521690a9afea153b417be38894811f369c931f1b648",
+        "dest-filename": "function-bind-ZnVuY3Rpb24tYmluZEBucG06MS4xLjI=-d8680ee1e5.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.11.tgz",
+        "sha512": "45b279fe398570d342703579a3d7939c12c9fc7b33595d0fef76dcf857f89d2feb263f98692e881b288e2f45680585fe9755ab97793ade1fcaac7fa7849d17bd",
+        "dest-filename": "graceful-fs-Z3JhY2VmdWwtZnNAbnBtOjQuMi4xMQ==-386d011a55.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/hasown/-/hasown-2.0.2.tgz",
+        "sha512": "d21254f5208fbe633320175916a34f5d66ba76a87b59d1f470823dcbe0b24bcac6de72f8f01725adaf4798a8555541f23d6347e58ef10f0001edb7e04a391431",
+        "dest-filename": "hasown-aGFzb3duQG5wbToyLjAuMg==-3769d43470.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/is-core-module/-/is-core-module-2.16.1.tgz",
+        "sha512": "51fa1e300e9f209f304d81445237a59da188ebbbfaf8deea5c912f42e2066bdf65e31b02aee498395490d2e3c0367e1d0339bc96460f68a2ebae28cbabbc76df",
+        "dest-filename": "is-core-module-aXMtY29yZS1tb2R1bGVAbnBtOjIuMTYuMQ==-898443c147.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/isexe/-/isexe-4.0.0.tgz",
+        "sha512": "14552d64ca6867c46a1d2dd77971261d62c0e2d847f99c42bf694e88f227d5773b0b1aea856ccd483cc3fbf7214bfcdb61ece68b058b7500b4f497502a6b613b",
+        "dest-filename": "isexe-aXNleGVAbnBtOjQuMC4w-5884815115.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/node-gyp/-/node-gyp-13.2.0.tgz",
+        "sha512": "851346ce097e8a4759a2eadce5c8bf5fec6ce1bb088b75eca49b5d4d3a540d63b893d4b9bc900587f407e8f7df16ddb6f46ca5f9894ef94e6918ae2e8e463f18",
+        "dest-filename": "node-gyp-bm9kZS1neXBAbnBtOjEzLjIuMA==-b5fdf5faab.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/nopt/-/nopt-10.0.1.tgz",
+        "sha512": "75fdec06bffa6b1f61486b82dc2b29bcb95b9d7f1c3f92f99d9c1717c70637c974cd2591e81bf3990ea33d42a3be8ebeff176990dbc472e70135474179e575de",
+        "dest-filename": "nopt-bm9wdEBucG06MTAuMC4x-980d89257f.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/path-parse/-/path-parse-1.0.7.tgz",
+        "sha512": "2c32733d510410f47ecb8f33f7703411dd325dbf29001c865a8fe4e5861d620a58dbfd84b0eb24b09aeaee5387c6bcab54e9f57a31baa00a7c6a1bce2100fcb3",
+        "dest-filename": "path-parse-cGF0aC1wYXJzZUBucG06MS4wLjc=-11ce261f9d.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
+        "sha512": "a9c26ef3c436216a89b030f9dbd24a31dc069bf76f2275b81ef427470887f49b62849bf318eb1c0ed1c4df1d6904a794393cac43c91598b9c9da426eef285c18",
+        "dest-filename": "picomatch-cGljb21hdGNoQG5wbTo0LjAuNw==-beb6ae02c4.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/proc-log/-/proc-log-7.0.0.tgz",
+        "sha512": "15881f680ebd5d9f77cda5cba0c350f958835c6181811f1a2e1d37b71cdc16157ef71397c7bfbc0cb0942eb28aa51f7e1ac1fd65f1e6f3669250fa68cd7d19b6",
+        "dest-filename": "proc-log-cHJvYy1sb2dAbnBtOjcuMC4w-b89c2d8626.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/resolve/-/resolve-1.22.10.tgz",
+        "sha512": "34f472fbf9dc20c78395302cbaac0a2227deae26b085e7c526d90d496d2a64912a3046fea81b7fefb07f8c679e7a4f85d2e39e374e420dae875db6c882d557e3",
+        "dest-filename": "resolve-cmVzb2x2ZUBucG06MS4yMi4xMA==-8967e1f4e2.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/rollup/-/rollup-4.71.1.tgz",
+        "sha512": "e56bbf925c6a2909b0f0d9b47e285f0fc6cb423bc73316aaa75b1f2657d683598c90aa4772fc5e06d7b6af7265d47f4379d9be06179546d17a02b7eccb4fb401",
+        "dest-filename": "rollup-cm9sbHVwQG5wbTo0LjcxLjE=-582cfea8e7.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+        "sha512": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827",
+        "dest-filename": "semver-c2VtdmVyQG5wbTo3LjguNg==-bf0a4d16eb.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/supports-preserve-symlinks-flag/-/supports-preserve-symlinks-flag-1.0.0.tgz",
+        "sha512": "a2dd169d74bd7e076480871e3dee911cd935580f3e9ae3dae9c4a3791dd5f0adbbabd041d6b4c4dd1d69ec7bf4cf567201cf2ce95beff0323259febcd4c02dd3",
+        "dest-filename": "supports-preserve-symlinks-flag-c3VwcG9ydHMtcHJlc2VydmUtc3ltbGlua3MtZmxhZ0BucG06MS4wLjA=-6c40323407.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/tar/-/tar-8.2.3.tgz",
+        "sha512": "c1ef8a97d09ec16ed429f5b2b9c6c6d11693335f6902ba3257b9dbd7efe75b7f6bbf4e2b8f745ed3c20076c4800b11836d02d66f04c3b93a164f49d65491c179",
+        "dest-filename": "tar-dGFyQG5wbTo4LjIuMw==-a77d440c82.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.15.tgz",
+        "sha512": "8f666ae0dc90606e573124f871bb34d8093c88951dc513345c8e50cb15ee64ecca3883665aeae9dec997bb7cb9c03709ae9b70a528e05c7cc8431474a265e58d",
+        "dest-filename": "tinyglobby-dGlueWdsb2JieUBucG06MC4yLjE1-869c31490d.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+        "sha512": "6b8531f552ae20c1ec392ec435b12aea12b66466084f6ed1b65d04e1e0fd2aac3184a89078c644ffdc5bdc8758c166923b220140b1318508170d3628882c6758",
+        "dest-filename": "tslib-dHNsaWJAbnBtOjIuOS4x-8ff46e7a4d.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+        "sha512": "8e5d6f6733c38a72ebf5e52ddc9feded5e8580d130f508ef04f772b33f4a7d00c3e357d0ac2d98e2f290762694a454f86d795bd511e12e9a7cc2d9ba3394e04b",
+        "dest-filename": "typescript-dHlwZXNjcmlwdEBucG06NS45LjM=-6bd7552ce3.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/undici/-/undici-8.14.1.tgz",
+        "sha512": "999f1e65e911c350aff78c408a0997370649aaf2f3f154ade30eb54d891feb5b70aa34cca20f35f2f3733886e79ee51ec9613956b2901c6dfad3b595c111c419",
+        "dest-filename": "undici-dW5kaWNpQG5wbTo4LjE0LjE=-ce604ad22d.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "file",
+        "url": "https://registry.npmjs.org/which/-/which-7.0.0.tgz",
+        "sha512": "45a9dc807d9d99b2dd1e5e8b46112abe495632097f1dd9ee9f463dd0a84138b90c79f83c41aeff65e97c4a6fbc1c470fe83123cec5b3a64b81404668939f22b0",
+        "dest-filename": "which-d2hpY2hAbnBtOjcuMC4w-ca0b54f198.tgz",
+        "dest": "flatpak-node/yarn-berry/cache/locator"
+    },
+    {
+        "type": "inline",
+        "contents": "const PackageManager = {\n  Yarn1: `Yarn Classic`,\n  Yarn2: `Yarn`,\n  Npm: `npm`,\n  Pnpm: `pnpm`,\n}\n\nmodule.exports = {\n  name: `flatpak-builder`,\n  factory: require => {\n    const { BaseCommand } = require(`@yarnpkg/cli`);\n    const { parseSyml } = require('@yarnpkg/parsers');\n    const { Configuration, Manifest, scriptUtils, structUtils, tgzUtils, execUtils, miscUtils, hashUtils } = require('@yarnpkg/core')\n    const { Filename, ZipFS, npath, ppath, PortablePath, xfs } = require('@yarnpkg/fslib');\n    const { getLibzipPromise } = require('@yarnpkg/libzip');\n    const { gitUtils } = require('@yarnpkg/plugin-git');\n    const { PassThrough, Readable, Writable } = require('stream');\n    const { Command, Option } = require(`clipanion`);\n    const { YarnVersion } = require('@yarnpkg/core');\n    const fs = require('fs');\n\n    // from https://github.com/yarnpkg/berry/blob/%40yarnpkg/shell/3.2.3/packages/plugin-essentials/sources/commands/set/version.ts#L194 \n    async function setPackageManager(projectCwd) {\n      const bundleVersion = YarnVersion;\n\n      const manifest = (await Manifest.tryFind(projectCwd)) || new Manifest();\n\n      if (bundleVersion && miscUtils.isTaggedYarnVersion(bundleVersion)) {\n        manifest.packageManager = `yarn@${bundleVersion}`;\n        const data = {};\n        manifest.exportTo(data);\n\n        const path = ppath.join(projectCwd, Manifest.fileName);\n        const content = `${JSON.stringify(data, null, manifest.indent)}\\n`;\n\n        await xfs.changeFilePromise(path, content, {\n          automaticNewlines: true,\n        });\n      }\n    }\n\n    // func from https://github.com/yarnpkg/berry/blob/%40yarnpkg/shell/3.2.3/packages/yarnpkg-core/sources/scriptUtils.ts#L215\n    async function prepareExternalProject(cwd, outputPath, { configuration, locator, stdout, yarn_v1, workspace = null }) {\n      const devirtualizedLocator = locator && structUtils.isVirtualLocator(locator)\n        ? structUtils.devirtualizeLocator(locator)\n        : locator;\n\n      const name = devirtualizedLocator\n        ? structUtils.stringifyLocator(devirtualizedLocator)\n        : `an external project`;\n\n      const stderr = stdout;\n\n      stdout.write(`Packing ${name} from sources\\n`);\n\n      const packageManagerSelection = await scriptUtils.detectPackageManager(cwd);\n      let effectivePackageManager;\n      if (packageManagerSelection !== null) {\n        stdout.write(`Using ${packageManagerSelection.packageManager} for bootstrap. Reason: ${packageManagerSelection.reason}\\n\\n`);\n        effectivePackageManager = packageManagerSelection.packageManager;\n      } else {\n        stdout.write(`No package manager configuration detected; defaulting to Yarn\\n\\n`);\n        effectivePackageManager = PackageManager.Yarn2;\n      }\n      if (effectivePackageManager === PackageManager.Pnpm) {\n        effectivePackageManager = PackageManager.Npm;\n      }\n\n      const workflows = new Map([\n        [PackageManager.Yarn1, async () => {\n          const workspaceCli = workspace !== null\n            ? [`workspace`, workspace]\n            : [];\n\n          await setPackageManager(cwd);\n\n          await Configuration.updateConfiguration(cwd, {\n            yarnPath: yarn_v1,\n          });\n\n          await xfs.appendFilePromise(ppath.join(cwd, `.npmignore`), `/.yarn\\n`);\n\n          const pack = await execUtils.pipevp(`yarn`, [...workspaceCli, `pack`, `--filename`, npath.fromPortablePath(outputPath)], { cwd, stdout, stderr });\n          if (pack.code !== 0)\n            return pack.code;\n\n          return 0;\n        }],\n        [PackageManager.Yarn2, async () => {\n          const workspaceCli = workspace !== null\n            ? [`workspace`, workspace]\n            : [];\n          const lockfilePath = ppath.join(cwd, Filename.lockfile);\n          if (!(await xfs.existsPromise(lockfilePath)))\n            await xfs.writeFilePromise(lockfilePath, ``);\n\n          const pack = await execUtils.pipevp(`yarn`, [...workspaceCli, `pack`, `--filename`, npath.fromPortablePath(outputPath)], { cwd, stdout, stderr });\n          if (pack.code !== 0)\n            return pack.code;\n          return 0;\n        }],\n        [PackageManager.Npm, async () => {\n          const workspaceCli = workspace !== null\n            ? [`--workspace`, workspace]\n            : [];\n          const packStream = new PassThrough();\n          const packPromise = miscUtils.bufferStream(packStream);\n          const pack = await execUtils.pipevp(`npm`, [`pack`, `--silent`, ...workspaceCli], { cwd, stdout: packStream, stderr });\n          if (pack.code !== 0)\n            return pack.code;\n\n          const packOutput = (await packPromise).toString().trim().replace(/^.*\\n/s, ``);\n          const packTarget = ppath.resolve(cwd, npath.toPortablePath(packOutput));\n          await xfs.renamePromise(packTarget, outputPath);\n          return 0;\n        }],\n      ]);\n      const workflow = workflows.get(effectivePackageManager);\n      const code = await workflow();\n      if (code === 0 || typeof code === `undefined`)\n        return;\n      else\n        throw `Packing the package failed (exit code ${code})`;\n    }\n\n    class convertToZipCommand extends BaseCommand {\n      static paths = [[`convertToZip`]];\n      yarn_v1 = Option.String({ required: true });\n\n      async execute() {\n        const configuration = await Configuration.find(this.context.cwd,\n          this.context.plugins);\n        const lockfilePath = ppath.join(this.context.cwd, 'yarn.lock');\n        const cacheFolder = `${configuration.get('globalFolder')}/cache`;\n        const locatorFolder = `${cacheFolder}/locator`;\n\n        const compressionLevel = configuration.get(`compressionLevel`);\n        const stdout = this.context.stdout;\n        const gitChecksumPatches = []; // {name:, oriHash:, newHash:}\n\n        async function patchLockfileChecksum(lockfilePath, patches) {\n          let currentContent = ``;\n          try {\n            currentContent = await xfs.readFilePromise(lockfilePath, `utf8`);\n          } catch (error) {\n          }\n          const newContent = patches.reduce((acc, item, i) => {\n            stdout.write(`patch '${item.name}' checksum:\\n-${item.oriHash}\\n+${item.newHash}\\n\\n\\n`);\n            const regex = new RegExp(item.oriHash, \"g\");\n            return acc.replace(regex, item.newHash);\n          }, currentContent);\n\n          await xfs.writeFilePromise(lockfilePath, newContent);\n        }\n\n        async function getLockFileMeta(lockfilePath) {\n          const content = await xfs.readFilePromise(lockfilePath, `utf8`);\n          const parsed = parseSyml(content);\n          return parsed.__metadata;\n        }\n\n        const lockMeta = await getLockFileMeta(lockfilePath);\n        stdout.write(`yarn lock:          ${lockfilePath}\\n`);\n        stdout.write(`yarn lock version:  ${lockMeta.version}\\n`);\n        stdout.write(`yarn lock cacheKey: ${lockMeta.cacheKey}\\n`);\n\n        const convertToZip = async (tgz, target, opts) => {\n          const tgzBuf = await xfs.readFilePromise(tgz);\n          const fs = await tgzUtils.convertToZip(tgzBuf, opts);\n          fs.discardAndClose();\n          await xfs.copyFilePromise(fs.path, target);\n          await xfs.unlinkPromise(fs.path);\n        }\n\n        stdout.write(`converting tgz to zip: ${cacheFolder}\\n`);\n\n        const files = fs.readdirSync(locatorFolder);\n        const tasks = []\n        for (const i in files) {\n          const file = `${files[i]}`;\n          let tgzFile = `${locatorFolder}/${file}`;\n          const match = file.match(/([^-]+)-([^.]{1,10})[.](tgz|git)$/);\n          if (!match) {\n            stdout.write(`ignore ${file}\\n`);\n            continue;\n          }\n          let resolution, locator;\n          const entry_type = match[3];\n          const sha = match[2];\n          let checksum;\n\n          if (entry_type === 'tgz') {\n            resolution = Buffer.from(match[1], 'base64').toString();\n            locator = structUtils.parseLocator(resolution, true);\n          }\n          else if (entry_type === 'git') {\n            const gitJson = JSON.parse(fs.readFileSync(tgzFile, 'utf8'));\n\n            resolution = gitJson.resolution;\n            locator = structUtils.parseLocator(resolution, true);\n            checksum = gitJson.checksum;\n\n            const repoPathRel = gitJson.repo_dir_rel;\n\n            const cloneTarget = `${cacheFolder}/${repoPathRel}`;\n\n            const repoUrlParts = gitUtils.splitRepoUrl(locator.reference);\n            const packagePath = ppath.join(cloneTarget, `package.tgz`);\n\n            await prepareExternalProject(cloneTarget, packagePath, {\n              configuration: configuration,\n              stdout,\n              workspace: repoUrlParts.extra.workspace,\n              locator,\n              yarn_v1: this.yarn_v1,\n            });\n\n            tgzFile = packagePath;\n\n          }\n          const filename =\n            `${structUtils.slugifyLocator(locator)}-${lockMeta.cacheKey}.zip`;\n          const targetFile = `${cacheFolder}/${filename}`\n\n          tasks.push(async () => {\n            await convertToZip(tgzFile, targetFile, {\n              compressionLevel: compressionLevel,\n              prefixPath: `node_modules/${structUtils.stringifyIdent(locator)}`,\n              stripComponents: 1,\n            });\n\n            if (entry_type === 'git') {\n              const file_checksum = await hashUtils.checksumFile(targetFile);\n\n              if (file_checksum !== checksum) {\n                const newSha = file_checksum.slice(0, 10);\n                const newTarget = `${cacheFolder}/${structUtils.slugifyLocator(locator)}-${lockMeta.cacheKey}.zip`;\n                fs.renameSync(targetFile, newTarget);\n\n                gitChecksumPatches.push({\n                  name: locator.name,\n                  oriHash: checksum,\n                  newHash: file_checksum,\n                });\n              }\n            }\n          });\n        }\n\n        await Promise.all(tasks.map(t => t()));\n\n        patchLockfileChecksum(lockfilePath, gitChecksumPatches);\n        stdout.write(`converting finished\\n`);\n      }\n    }\n    return {\n      commands: [\n        convertToZipCommand\n      ],\n    };\n  }\n};\n",
+        "dest-filename": "flatpak-yarn.js",
+        "dest": "flatpak-node"
+    },
+    {
+        "type": "script",
+        "commands": [
+            "version=$(node --version | sed \"s/^v//\")",
+            "nodedir=$(dirname \"$(dirname \"$(which node)\")\")",
+            "mkdir -p \"flatpak-node/cache/node-gyp/$version\"",
+            "ln -s \"$nodedir/include\" \"flatpak-node/cache/node-gyp/$version/include\"",
+            "echo 11 > \"flatpak-node/cache/node-gyp/$version/installVersion\""
+        ],
+        "dest-filename": "setup_sdk_node_headers.sh",
+        "dest": "flatpak-node"
+    },
+    {
+        "type": "shell",
+        "commands": [
+            "bash flatpak-node/setup_sdk_node_headers.sh"
+        ]
+    }
+]

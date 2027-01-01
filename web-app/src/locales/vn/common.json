@@ -462,7 +462,13 @@
     "samplingParameters": "Tham số lấy mẫu",
     "openAssistantSettings": "Mở cài đặt trợ lý",
     "samplingSaveFailed": "Không thể lưu tham số lấy mẫu. Vui lòng thử lại.",
-    "context": "Ngữ cảnh: {{tokens}}"
+    "context": "Ngữ cảnh: {{tokens}}",
+    "queue": {
+      "edit": "Nhấp để chỉnh sửa",
+      "clear_one": "Xóa {{count}} tin nhắn đang chờ",
+      "clear_other": "Xóa {{count}} tin nhắn đang chờ",
+      "stop": "Dừng tạo"
+    }
   },
   "modelPicker": {
     "selectModel": "Chọn mô hình",
@@ -570,5 +576,12 @@
     "description": "July giữ cuộc trò chuyện này và tiếp tục nó dưới dạng tác vụ Cowork. Tác vụ có thể dùng công cụ, ghi tệp và chạy lệnh trong không gian làm việc riêng mà không hỏi ở mỗi bước. Không thể chuyển lại thành cuộc trò chuyện.",
     "descriptionFolder": "July giữ cuộc trò chuyện này và tiếp tục nó dưới dạng tác vụ Cowork. Tác vụ có thể sửa tệp và chạy lệnh trong {{folder}} mà không hỏi ở mỗi thay đổi. Không thể chuyển lại thành cuộc trò chuyện.",
     "confirm": "Tiếp tục dưới dạng tác vụ"
+  },
+  "startAsTask": {
+    "action": "Bắt đầu dưới dạng tác vụ",
+    "title": "Bắt đầu một tác vụ?",
+    "description": "July bắt đầu một tác vụ Cowork thay vì một cuộc trò chuyện. Tác vụ có thể dùng công cụ, ghi tệp và chạy lệnh trong không gian làm việc riêng mà không hỏi ở mỗi bước. Bạn không thể chuyển nó thành cuộc trò chuyện.",
+    "descriptionFolder": "July bắt đầu một tác vụ Cowork thay vì một cuộc trò chuyện. Tác vụ có thể sửa tệp và chạy lệnh trong {{folder}} mà không hỏi ở mỗi thay đổi. Bạn không thể chuyển nó thành cuộc trò chuyện.",
+    "confirm": "Bắt đầu tác vụ"
   }
 }

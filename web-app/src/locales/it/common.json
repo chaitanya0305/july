@@ -557,7 +557,13 @@
     "samplingParameters": "Parametri di campionamento",
     "openAssistantSettings": "Apri le impostazioni dell'assistente",
     "samplingSaveFailed": "Impossibile salvare i parametri di campionamento. Riprova.",
-    "context": "Contesto: {{tokens}}"
+    "context": "Contesto: {{tokens}}",
+    "queue": {
+      "edit": "Clicca per modificare",
+      "clear_one": "Cancella {{count}} messaggio in coda",
+      "clear_other": "Cancella {{count}} messaggi in coda",
+      "stop": "Interrompi la generazione"
+    }
   },
   "modelPicker": {
     "selectModel": "Seleziona un modello",
@@ -665,5 +671,12 @@
     "description": "July mantiene questa conversazione e la continua come attività Cowork. Un'attività può usare strumenti, scrivere file ed eseguire comandi nel proprio spazio di lavoro senza chiedere a ogni passo. Non può tornare a essere una chat.",
     "descriptionFolder": "July mantiene questa conversazione e la continua come attività Cowork. Un'attività può modificare file ed eseguire comandi in {{folder}} senza chiedere a ogni modifica. Non può tornare a essere una chat.",
     "confirm": "Continua come attività"
+  },
+  "startAsTask": {
+    "action": "Avvia come attività",
+    "title": "Avviare un’attività?",
+    "description": "July avvia un’attività Cowork invece di una chat. Un’attività può usare strumenti, scrivere file ed eseguire comandi nel proprio spazio di lavoro senza chiedere a ogni passaggio. Non potrai trasformarla in una chat.",
+    "descriptionFolder": "July avvia un’attività Cowork invece di una chat. Un’attività può modificare file ed eseguire comandi in {{folder}} senza chiedere a ogni modifica. Non potrai trasformarla in una chat.",
+    "confirm": "Avvia attività"
   }
 }

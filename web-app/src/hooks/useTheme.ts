@@ -13,6 +13,36 @@ export const checkOSDarkMode = (): boolean => {
   )
 }
 
+// System dark preference for the first render. Prefers the value the Tauri
+// backend injected before page load: on Linux, WebKitGTK's matchMedia does not
+// follow the XDG portal, so it would start light and flash once
+// ThemeProvider's async portal read lands. Later changes come from
+// ThemeProvider's listeners.
+/** localStorage key `index.html` reads before first paint. Settings live in
+ * the backend store, which the page can't reach that early, so the resolved
+ * theme is mirrored here; without it the splash always followed the OS theme
+ * and flashed light before a dark app (or the reverse). */
+export const SPLASH_THEME_KEY = 'splash-theme'
+
+export const getInitialSystemDark = (): boolean => {
+  const injected =
+    typeof window !== 'undefined' ? window.__JAN_INITIAL_THEME__ : undefined
+  const firstLoad =
+    !!injected &&
+    typeof injected.runId === 'string' &&
+    localStorage.getItem('initial-theme-run') !== injected.runId
+  let mirrorIsDark: boolean | null = null
+  try {
+    const mirror = JSON.parse(localStorage.getItem(SPLASH_THEME_KEY) ?? 'null')
+    if (mirror && typeof mirror.isDark === 'boolean') mirrorIsDark = mirror.isDark
+  } catch {
+    // Malformed mirror: fall back to the injected value.
+  }
+  if (!firstLoad && mirrorIsDark !== null) return mirrorIsDark
+  if (typeof injected?.systemDark === 'boolean') return injected.systemDark
+  return mirrorIsDark !== null ? mirrorIsDark : checkOSDarkMode()
+}
+
 export type ThemeState = {
   activeTheme: AppTheme
   setTheme: (theme: AppTheme) => void
@@ -26,7 +56,7 @@ export const useTheme = create<ThemeState>()(
       // Initialize isDark based on OS preference if theme is auto
       const initialState = {
         activeTheme: 'auto' as AppTheme,
-        isDark: checkOSDarkMode(),
+        isDark: getInitialSystemDark(),
         setTheme: async (activeTheme: AppTheme) => {
           // Commit first so the theme-changed listener (which gates on
           // activeTheme) ignores any portal/WindowEvent fired by the native
@@ -47,7 +77,7 @@ export const useTheme = create<ThemeState>()(
 
       // Check if we should initialize with dark mode
       if (initialState.activeTheme === 'auto') {
-        initialState.isDark = checkOSDarkMode()
+        initialState.isDark = getInitialSystemDark()
       } else {
         initialState.isDark = initialState.activeTheme === 'dark'
       }
@@ -66,18 +96,12 @@ export const useTheme = create<ThemeState>()(
       // Linux where matchMedia is unreliable.
       onRehydrateStorage: () => (state) => {
         if (!state) return
-        if (state.activeTheme === 'auto') state.isDark = checkOSDarkMode()
+        if (state.activeTheme === 'auto') state.isDark = getInitialSystemDark()
         else state.isDark = state.activeTheme === 'dark'
       },
     }
   )
 )
-
-/** localStorage key `index.html` reads before first paint. Settings live in
- * the backend store, which the page can't reach that early, so the resolved
- * theme is mirrored here; without it the splash always followed the OS theme
- * and flashed light before a dark app (or the reverse). */
-export const SPLASH_THEME_KEY = 'splash-theme'
 
 export function mirrorSplashTheme(state: Pick<ThemeState, 'activeTheme' | 'isDark'>) {
   try {

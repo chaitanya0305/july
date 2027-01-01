@@ -143,6 +143,12 @@ type ChatInputProps = {
    * `chatStatus`, it queues what the user types until the turn ends.
    */
   toolsRunning?: boolean
+  /**
+   * Called after a message was queued. The queue is read when the run ends,
+   * and a message whose `@path` references took a while to expand can arrive
+   * after that: the surface delivers it then if nothing is running any more.
+   */
+  onQueued?: (queueId: string) => void
   // Overrides the conversation scope this input belongs to — both its message
   // queue and its pending attachments (default: useThreads' currentThreadId).
   // Callers outside the general chat (e.g. Cowork, keyed by session id) pass
@@ -214,6 +220,7 @@ const ChatInput = memo(function ChatInput({
   onStop,
   chatStatus,
   toolsRunning,
+  onQueued,
   scopeKey,
   ownsToolSet = true,
   surfaceControls,
@@ -706,9 +713,11 @@ const ChatInput = memo(function ChatInput({
         useMessageQueue.getState().enqueue(queueId, {
           id: generateId(),
           text: effectivePrompt,
+          draft: prompt,
           createdAt: Date.now(),
         })
         setPrompt('')
+        onQueued?.(queueId)
         return
       }
 
@@ -2250,8 +2259,8 @@ const ChatInput = memo(function ChatInput({
                     key={msg.id}
                     message={msg}
                     onEdit={(queued) => {
-                      // Put the text back in the input for editing, remove from queue
-                      setPrompt(queued.text)
+                      // Put what was typed back in the input for editing, remove from queue
+                      setPrompt(queued.draft ?? queued.text)
                       removeQueuedMessage(queued.id)
                       textareaRef.current?.focus()
                     }}
@@ -2878,6 +2887,7 @@ const ChatInput = memo(function ChatInput({
                     model={model}
                     useLastUsedModel={initialMessage}
                     onModelChange={onModelChange}
+                    onReturnFocus={() => textareaRef.current?.focus()}
                     className="min-w-0 @max-[520px]/composer:max-w-full shrink"
                   />
 
@@ -2912,8 +2922,10 @@ const ChatInput = memo(function ChatInput({
                       <TooltipContent>
                         <p>
                           {queueLength > 0
-                            ? `Clear ${queueLength} queued message(s)`
-                            : 'Stop generating'}
+                            ? t('common:composer.queue.clear', {
+                                count: queueLength,
+                              })
+                            : t('common:composer.queue.stop')}
                         </p>
                       </TooltipContent>
                     </Tooltip>

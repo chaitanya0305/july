@@ -17,6 +17,7 @@ type Language =
   | 'ru'
   | 'ca'
   | 'sv'
+  | 'ar'
 interface LogEntry {
   timestamp: string | number
   level: 'info' | 'warn' | 'error' | 'debug'

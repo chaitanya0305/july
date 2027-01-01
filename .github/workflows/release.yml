@@ -91,16 +91,22 @@ jobs:
       channel: stable
       release: true
 
-  build-linux-x64:
+  build-linux-deb-appimage-x64:
     needs: [check]
     uses: ./.github/workflows/template-tauri-build-linux-x64-external.yml
     with:
       new_version: ${{ inputs.version }}
       channel: stable
       release: true
-
+  
+  build-linux-flatpak-x64:
+    needs: [check]
+    uses: ./.github/workflows/flatpak.yml
+    with:
+      new_version: ${{ inputs.version }}
+    
   draft:
-    needs: [check, build-macos, build-windows-x64, build-linux-x64]
+    needs: [check, build-macos, build-windows-x64, build-linux-deb-appimage-x64, build-linux-flatpak-x64]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -117,10 +123,10 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts dist
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --dir artifacts
-          find artifacts -type f \( -name '*.dmg' -o -name '*.exe' -o -name '*.deb' -o -name '*.AppImage' \) \
+          find artifacts -type f \( -name '*.dmg' -o -name '*.exe' -o -name '*.deb' -o -name '*.AppImage' -o -name '*.flatpak' \) \
             -exec cp {} dist/ \;
           ls -l dist
-          for want in '*.dmg' '*-setup.exe' '*.deb' '*.AppImage'; do
+          for want in '*.dmg' '*-setup.exe' '*.deb' '*.AppImage' '*.flatpak'; do
             compgen -G "dist/$want" >/dev/null || { echo "::error::No $want build."; exit 1; }
           done
           (cd dist && sha256sum * > SHA256SUMS)

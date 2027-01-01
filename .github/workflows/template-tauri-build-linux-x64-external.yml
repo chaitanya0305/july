@@ -141,7 +141,6 @@ jobs:
         env:
           RELEASE_CHANNEL: '${{ inputs.channel }}'
           AUTO_UPDATER_DISABLED: ${{ inputs.release && 'false' || 'true' }}
-          TAURI_TRAY: libappindicator3
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v7.0.2

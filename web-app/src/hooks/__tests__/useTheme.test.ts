@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { readFileSync, existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { renderHook, act } from '@testing-library/react'
-import { checkOSDarkMode } from '../useTheme'
+import { checkOSDarkMode, getInitialSystemDark } from '../useTheme'
 
 // Mock Tauri API
 vi.mock('@tauri-apps/api/window', () => ({
@@ -79,6 +81,49 @@ describe('useTheme', () => {
       
       // Restore
       window.matchMedia = originalMatchMedia
+    })
+  })
+
+  describe('getInitialSystemDark', () => {
+    afterEach(() => {
+      delete window.__JAN_INITIAL_THEME__
+    })
+
+    it('prefers the backend-injected system value over matchMedia', () => {
+      vi.mocked(window.matchMedia).mockReturnValue({ matches: false } as any)
+      window.__JAN_INITIAL_THEME__ = { activeTheme: 'auto', systemDark: true }
+      expect(getInitialSystemDark()).toBe(true)
+
+      vi.mocked(window.matchMedia).mockReturnValue({ matches: true } as any)
+      window.__JAN_INITIAL_THEME__ = { activeTheme: 'auto', systemDark: false }
+      expect(getInitialSystemDark()).toBe(false)
+    })
+
+    it('falls back to matchMedia when the backend has no system value', () => {
+      vi.mocked(window.matchMedia).mockReturnValue({ matches: true } as any)
+      window.__JAN_INITIAL_THEME__ = { activeTheme: 'auto', systemDark: null }
+      expect(getInitialSystemDark()).toBe(true)
+    })
+
+    it('falls back to matchMedia when nothing was injected', () => {
+      vi.mocked(window.matchMedia).mockReturnValue({ matches: true } as any)
+      expect(getInitialSystemDark()).toBe(true)
+    })
+
+    it('prefers the splash mirror over the injected systemDark after the first load', () => {
+      vi.mocked(window.matchMedia).mockReturnValue({ matches: false } as any)
+      localStorage.clear()
+      localStorage.setItem('initial-theme-run', 'run-1')
+      localStorage.setItem(
+        'splash-theme',
+        JSON.stringify({ activeTheme: 'auto', isDark: true })
+      )
+      window.__JAN_INITIAL_THEME__ = {
+        activeTheme: 'auto',
+        systemDark: false,
+        runId: 'run-1',
+      }
+      expect(getInitialSystemDark()).toBe(true)
     })
   })
 
@@ -207,6 +252,81 @@ describe('useTheme', () => {
         activeTheme: 'light',
         isDark: false,
       })
+    })
+  })
+
+  describe('index.html initial theme splash', () => {
+    const workspace = existsSync(resolve(process.cwd(), 'web-app/src'))
+      ? resolve(process.cwd(), 'web-app')
+      : process.cwd()
+    const indexHtml = readFileSync(resolve(workspace, 'index.html'), 'utf8')
+    const script = [
+      ...indexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g),
+    ]
+      .map((m) => m[1])
+      .find((s) => s.includes('__JAN_INITIAL_THEME__'))!
+
+    const runSplash = () => {
+      document.documentElement.classList.remove('dark')
+      new Function(script)()
+      return document.documentElement.classList.contains('dark')
+    }
+
+    afterEach(() => {
+      delete window.__JAN_INITIAL_THEME__
+      localStorage.clear()
+      document.documentElement.classList.remove('dark')
+    })
+
+    it('prefers the splash mirror after the theme changed in the same run', () => {
+      localStorage.clear()
+      window.__JAN_INITIAL_THEME__ = {
+        activeTheme: 'light',
+        systemDark: false,
+        runId: 'run-1',
+      }
+      // First load of the run: the injected snapshot wins.
+      expect(runSplash()).toBe(false)
+
+      // Theme changed after startup: useTheme keeps the mirror current.
+      localStorage.setItem(
+        'splash-theme',
+        JSON.stringify({ activeTheme: 'dark', isDark: true })
+      )
+      expect(runSplash()).toBe(true)
+    })
+
+    it('prefers the splash mirror system value after the first load of a run', () => {
+      localStorage.clear()
+      window.__JAN_INITIAL_THEME__ = {
+        activeTheme: 'auto',
+        systemDark: false,
+        runId: 'run-1',
+      }
+      // First load of the run: injected systemDark (light) wins.
+      expect(runSplash()).toBe(false)
+
+      // OS switched to dark while running: useTheme keeps the mirror current.
+      localStorage.setItem(
+        'splash-theme',
+        JSON.stringify({ activeTheme: 'auto', isDark: true })
+      )
+      expect(runSplash()).toBe(true)
+    })
+
+    it('lets a new run win over a stale splash mirror from the old one', () => {
+      localStorage.clear()
+      localStorage.setItem('initial-theme-run', 'old-run')
+      localStorage.setItem(
+        'splash-theme',
+        JSON.stringify({ activeTheme: 'light', isDark: false })
+      )
+      window.__JAN_INITIAL_THEME__ = {
+        activeTheme: 'dark',
+        systemDark: true,
+        runId: 'new-run',
+      }
+      expect(runSplash()).toBe(true)
     })
   })
 })

@@ -38,7 +38,7 @@
   "home": "主页",
   "cowork": "Cowork",
   "newSession": "新对话",
-  "artifacts": "交付",
+  "artifacts": "产物",
   "customize": "自定义",
   "newChat": "新对话",
   "newAgentChat": "新 agent 对话",
@@ -617,7 +617,6 @@
     "retry": "重试"
   },
   "agentSettings": "智能体",
-  "artifacts": "产物",
   "skills": "技能",
   "coworkSessionUnavailable": "此对话暂无可显示的内容。",
   "deleteSessionTitle": "删除会话？",
@@ -635,7 +634,13 @@
     "samplingParameters": "采样参数",
     "openAssistantSettings": "打开助手设置",
     "samplingSaveFailed": "无法保存采样参数，请重试。",
-    "context": "上下文：{{tokens}}"
+    "context": "上下文：{{tokens}}",
+    "queue": {
+      "edit": "点击编辑",
+      "clear_one": "清除 {{count}} 条排队消息",
+      "clear_other": "清除 {{count}} 条排队消息",
+      "stop": "停止生成"
+    }
   },
   "modelPicker": {
     "selectModel": "选择模型",
@@ -743,5 +748,12 @@
     "description": "July 会保留此对话,并将其作为 Cowork 任务继续。任务可以在自己的工作区中使用工具、写入文件和运行命令,而无需在每一步询问。它无法再改回聊天。",
     "descriptionFolder": "July 会保留此对话,并将其作为 Cowork 任务继续。任务可以在 {{folder}} 中编辑文件和运行命令,而无需在每次更改时询问。它无法再改回聊天。",
     "confirm": "作为任务继续"
+  },
+  "startAsTask": {
+    "action": "作为任务开始",
+    "title": "开始任务?",
+    "description": "July 将开始一个 Cowork 任务,而不是聊天。任务可以在自己的工作区中运行工具、写入文件和执行命令,无需每一步都询问。任务无法转为聊天。",
+    "descriptionFolder": "July 将开始一个 Cowork 任务,而不是聊天。任务可以在 {{folder}} 中编辑文件和执行命令,无需每次更改都询问。任务无法转为聊天。",
+    "confirm": "开始任务"
   }
 }

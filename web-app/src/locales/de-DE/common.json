@@ -838,7 +838,13 @@
     "samplingParameters": "Sampling-Parameter",
     "openAssistantSettings": "Assistenteneinstellungen öffnen",
     "samplingSaveFailed": "Die Sampling-Parameter konnten nicht gespeichert werden. Bitte versuche es erneut.",
-    "context": "Kontext: {{tokens}}"
+    "context": "Kontext: {{tokens}}",
+    "queue": {
+      "edit": "Zum Bearbeiten klicken",
+      "clear_one": "{{count}} wartende Nachricht löschen",
+      "clear_other": "{{count}} wartende Nachrichten löschen",
+      "stop": "Generierung stoppen"
+    }
   },
   "modelPicker": {
     "selectModel": "Modell auswählen",
@@ -867,7 +873,9 @@
       "high": "Hoch",
       "xhigh": "Sehr hoch",
       "unlimited": "Unbegrenzt"
-    }
+    },
+    "effortChanged": "{{control}} geändert: {{value}}",
+    "noReasoningControl": "Das ausgewählte Modell hat keine Reasoning-Einstellung"
   },
   "homeMode": {
     "addToProject": "Zu einem Projekt hinzufügen",
@@ -946,6 +954,13 @@
     "description": "July behält diese Unterhaltung und setzt sie als Cowork-Aufgabe fort. Eine Aufgabe kann Tools ausführen, Dateien schreiben und Befehle in ihrem eigenen Arbeitsbereich ausführen, ohne bei jedem Schritt zu fragen. Sie lässt sich nicht wieder in einen Chat umwandeln.",
     "descriptionFolder": "July behält diese Unterhaltung und setzt sie als Cowork-Aufgabe fort. Eine Aufgabe kann Dateien in {{folder}} bearbeiten und dort Befehle ausführen, ohne bei jeder Änderung zu fragen. Sie lässt sich nicht wieder in einen Chat umwandeln.",
     "confirm": "Als Aufgabe fortsetzen"
+  },
+  "startAsTask": {
+    "action": "Als Aufgabe starten",
+    "title": "Aufgabe starten?",
+    "description": "July startet statt eines Chats eine Cowork-Aufgabe. Eine Aufgabe kann Tools ausführen, Dateien schreiben und Befehle in ihrem eigenen Arbeitsbereich ausführen, ohne bei jedem Schritt zu fragen. Sie lässt sich nicht in einen Chat umwandeln.",
+    "descriptionFolder": "July startet statt eines Chats eine Cowork-Aufgabe. Eine Aufgabe kann Dateien in {{folder}} bearbeiten und dort Befehle ausführen, ohne bei jeder Änderung zu fragen. Sie lässt sich nicht in einen Chat umwandeln.",
+    "confirm": "Aufgabe starten"
   },
   "untitledThread": "Deine Unterhaltung",
   "runNotification": {

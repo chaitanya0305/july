@@ -24,7 +24,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
-    "@tauri-apps/api": "2.8.0",
+    "@tauri-apps/api": "2.13.0",
     "@vitest/ui": "4.1.12",
     "jsdom": "26.1.0",
     "rolldown": "1.5.1",

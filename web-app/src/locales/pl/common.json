@@ -462,7 +462,13 @@
     "samplingParameters": "Parametry próbkowania",
     "openAssistantSettings": "Otwórz ustawienia asystenta",
     "samplingSaveFailed": "Nie udało się zapisać parametrów próbkowania. Spróbuj ponownie.",
-    "context": "Kontekst: {{tokens}}"
+    "context": "Kontekst: {{tokens}}",
+    "queue": {
+      "edit": "Kliknij, aby edytować",
+      "clear_one": "Wyczyść wiadomość w kolejce",
+      "clear_other": "Wyczyść kolejkę ({{count}})",
+      "stop": "Zatrzymaj generowanie"
+    }
   },
   "modelPicker": {
     "selectModel": "Wybierz model",
@@ -576,5 +582,12 @@
     "description": "July zachowa tę rozmowę i będzie ją kontynuować jako zadanie Cowork. Zadanie może używać narzędzi, zapisywać pliki i uruchamiać polecenia we własnym obszarze roboczym bez pytania przy każdym kroku. Nie można go z powrotem zmienić w czat.",
     "descriptionFolder": "July zachowa tę rozmowę i będzie ją kontynuować jako zadanie Cowork. Zadanie może edytować pliki i uruchamiać polecenia w {{folder}} bez pytania przy każdej zmianie. Nie można go z powrotem zmienić w czat.",
     "confirm": "Kontynuuj jako zadanie"
+  },
+  "startAsTask": {
+    "action": "Rozpocznij jako zadanie",
+    "title": "Rozpocząć zadanie?",
+    "description": "July rozpocznie zadanie Cowork zamiast czatu. Zadanie może używać narzędzi, zapisywać pliki i uruchamiać polecenia we własnym obszarze roboczym bez pytania przy każdym kroku. Nie można go zamienić na czat.",
+    "descriptionFolder": "July rozpocznie zadanie Cowork zamiast czatu. Zadanie może edytować pliki i uruchamiać polecenia w {{folder}} bez pytania przy każdej zmianie. Nie można go zamienić na czat.",
+    "confirm": "Rozpocznij zadanie"
   }
 }

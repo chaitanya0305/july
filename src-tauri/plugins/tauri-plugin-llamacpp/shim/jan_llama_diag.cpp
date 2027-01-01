@@ -116,7 +116,15 @@ std::string take_noise() {
 #define main    jan_diag_upstream_main
 #define printf  jan_diag_printf
 #define fprintf jan_diag_fprintf
-#include "tests/test-backend-ops.cpp"
+#include "tests/test-backend-ops/common.cpp"
+#include "tests/test-backend-ops/gemm.cpp"
+#include "tests/test-backend-ops/conv.cpp"
+#include "tests/test-backend-ops/attention.cpp"
+#include "tests/test-backend-ops/recurrent.cpp"
+#include "tests/test-backend-ops/fusion.cpp"
+#include "tests/test-backend-ops/other.cpp"
+#include "tests/test-backend-ops/example.cpp"
+#include "tests/test-backend-ops/main.cpp"
 #undef fprintf
 #undef printf
 #undef main

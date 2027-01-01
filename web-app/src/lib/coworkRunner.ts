@@ -437,6 +437,9 @@ export type RunOutcome = {
   sessionTokens: number
   stoppedBy: BudgetStop | 'error' | 'aborted' | 'done'
   errorText?: string
+  /** A step of this run was cut off at the length limit
+   * (`StepResult.finishReason`), not necessarily the last one. */
+  cutOff?: boolean
 }
 
 /**
@@ -462,6 +465,7 @@ export async function runTurn(opts: {
   // conversation, so summing totals charges the same context once per step.
   let spend = newSpend(opts.sessionTokens ?? 0)
   let usage: Usage | null = null
+  let cutOff = false
   let stalledSteps = 0
 
   for (;;) {
@@ -672,6 +676,7 @@ export async function runTurn(opts: {
     if (result.text || result.toolCalls.length > 0) {
       messages.push(assistantMessageFor(deps.nextMessageId(), result, outcomes))
     }
+    if (result.finishReason === 'length') cutOff = true
     deps.onStep({ step, result, turns: turnsFor(result, outcomes), outcomes })
 
     if (result.aborted || signal.aborted) {
@@ -713,6 +718,7 @@ export async function runTurn(opts: {
         usage,
         sessionTokens: spend.spent,
         stoppedBy: 'done',
+        cutOff,
       }
     }
   }

@@ -462,7 +462,13 @@
     "samplingParameters": "Parameter sampling",
     "openAssistantSettings": "Buka pengaturan asisten",
     "samplingSaveFailed": "Tidak dapat menyimpan parameter sampling. Silakan coba lagi.",
-    "context": "Konteks: {{tokens}}"
+    "context": "Konteks: {{tokens}}",
+    "queue": {
+      "edit": "Klik untuk mengedit",
+      "clear_one": "Hapus {{count}} pesan dalam antrean",
+      "clear_other": "Hapus {{count}} pesan dalam antrean",
+      "stop": "Hentikan pembuatan"
+    }
   },
   "modelPicker": {
     "selectModel": "Pilih model",
@@ -570,5 +576,12 @@
     "description": "July menyimpan percakapan ini dan melanjutkannya sebagai tugas Cowork. Tugas dapat menggunakan alat, menulis file, dan menjalankan perintah di ruang kerjanya sendiri tanpa bertanya di setiap langkah. Tugas tidak dapat diubah kembali menjadi obrolan.",
     "descriptionFolder": "July menyimpan percakapan ini dan melanjutkannya sebagai tugas Cowork. Tugas dapat mengedit file dan menjalankan perintah di {{folder}} tanpa bertanya di setiap perubahan. Tugas tidak dapat diubah kembali menjadi obrolan.",
     "confirm": "Lanjutkan sebagai tugas"
+  },
+  "startAsTask": {
+    "action": "Mulai sebagai tugas",
+    "title": "Mulai tugas?",
+    "description": "July memulai tugas Cowork, bukan obrolan. Tugas dapat menjalankan alat, menulis file, dan menjalankan perintah di ruang kerjanya sendiri tanpa bertanya di setiap langkah. Tugas tidak dapat diubah menjadi obrolan.",
+    "descriptionFolder": "July memulai tugas Cowork, bukan obrolan. Tugas dapat mengedit file dan menjalankan perintah di {{folder}} tanpa bertanya untuk setiap perubahan. Tugas tidak dapat diubah menjadi obrolan.",
+    "confirm": "Mulai tugas"
   }
 }

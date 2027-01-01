@@ -29,6 +29,7 @@ const LANGUAGES = [
   { value: 'ru', label: 'Русский' },
   { value: 'ca', label: 'Català' },
   { value: 'sv', label: 'Svenska' },
+  { value: 'ar', label: 'العربية' },
 ]
 
 export default function LanguageSwitcher() {

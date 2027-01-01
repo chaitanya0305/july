@@ -86,10 +86,10 @@ nix = { version = "=0.30.1", features = ["signal", "process", "fs", "user"] }
 # Webview `screenshot` backend (see `webview_shot.rs`). All optional and enabled
 # by the `tauri` feature, so the headless CLI never pulls a GUI stack in.
 [target.'cfg(target_os = "linux")'.dependencies]
-webkit2gtk = { version = "2.0", features = ["v2_8"], optional = true }
-cairo-rs = { version = "0.18", optional = true }
-gio = { version = "0.18", optional = true }
-glib = { version = "0.18", optional = true }
+webkit2gtk = { version = "3", features = ["v2_8"], optional = true }
+cairo-rs = { version = "0.22", optional = true }
+gio = { version = "0.22", optional = true }
+glib = { version = "0.22", optional = true }
 
 # macOS webview `screenshot` backend. Versions pinned to the workspace lockfile
 # so linkage does not duplicate the objc2 stack tauri/wry already pulls.
